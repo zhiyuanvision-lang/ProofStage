@@ -1,0 +1,84 @@
+{
+  "name": "dsh-proofstage",
+  "version": "0.1.0",
+  "description": "Local visual regression diffing (PNG YIQ + bounding boxes), Playwright journey compiler, DOM selector healer, and trace root-cause PR proof for Cursor, Claude Code, Codex & VS Code — 100% locally.",
+  "homepage": "https://zhiyuanv.com/proofstage.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhiyuanvision-lang/ProofStage.git",
+    "directory": "packages/harness"
+  },
+  "author": "Zhiyuan Vision (北京智元视界科技有限公司)",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "visual",
+    "e2e",
+    "regression",
+    "visual regression",
+    "visual testing",
+    "e2e testing",
+    "playwright",
+    "screenshot diff",
+    "perceptual diff",
+    "pixelmatch",
+    "selector healing",
+    "self-healing selectors",
+    "trace viewer",
+    "qa automation",
+    "percy",
+    "chromatic",
+    "backstopjs",
+    "cursor",
+    "claude",
+    "claude code",
+    "codex",
+    "deepseek",
+    "vscode",
+    "antigravity",
+    "mcp",
+    "视觉回归",
+    "自动化测试",
+    "选择器自愈",
+    "验收报告",
+    "proofstage"
+  ],
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.0-0 <1.0.0"
+  },
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "host.js",
+    "client.js",
+    "bin",
+    "web",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

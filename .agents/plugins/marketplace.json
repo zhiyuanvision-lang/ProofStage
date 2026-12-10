@@ -1,0 +1,47 @@
+{
+  "name": "proofstage-marketplace",
+  "plugins": [
+    {
+      "name": "proofstage",
+      "source": "./packages/claude-plugin",
+      "version": "0.1.0",
+      "description": "Local visual regression diffing (PNG YIQ + bounding boxes), Playwright journey compiler, DOM selector healer, and trace root-cause PR proof for Cursor, Claude Code, Codex & VS Code — 100% locally.",
+      "keywords": [
+        "visual",
+        "e2e",
+        "regression",
+        "visual regression",
+        "visual testing",
+        "e2e testing",
+        "playwright",
+        "screenshot diff",
+        "perceptual diff",
+        "pixelmatch",
+        "selector healing",
+        "self-healing selectors",
+        "trace viewer",
+        "qa automation",
+        "percy",
+        "chromatic",
+        "backstopjs",
+        "cursor",
+        "claude",
+        "claude code",
+        "codex",
+        "deepseek",
+        "vscode",
+        "antigravity",
+        "mcp",
+        "视觉回归",
+        "自动化测试",
+        "选择器自愈",
+        "验收报告",
+        "proofstage"
+      ]
+    }
+  ],
+  "owner": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com"
+  }
+}

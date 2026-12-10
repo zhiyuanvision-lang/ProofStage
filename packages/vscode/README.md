@@ -1,0 +1,24 @@
+# Visual QA, E2E & Regression · ProofStage
+
+**Local visual regression diffing, Playwright user-journey compilation, DOM selector healing, and trace root-cause proof reports across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.**
+
+ProofStage runs 100% locally on Node.js >= 24 with zero cloud screenshot uploads or native C++ image dependencies.
+
+## Features
+
+- **Pure-TS PNG YIQ Visual Diff**: Decodes baseline & candidate PNGs (all 5 PNG scanline filters), computes NTSC YIQ perceptual pixel deltas with anti-aliasing tolerance, clusters regression regions into bounding boxes via BFS, and generates diff heatmaps.
+- **Playwright Journey Compiler**: Compiles declarative YAML/JSON user journeys into resilient `.spec.ts` files preferring `getByRole`, `getByLabel`, and `getByTestId`.
+- **DOM Selector Healer**: Scores broken CSS/test selectors against updated HTML snippets using role, label, text, `data-testid`, `id`, and token similarity.
+- **Trace Root-Cause & PR Proof**: Correlates step timelines with `console.error`, `pageerror`, and `4xx/5xx` HTTP failures into `.proofstage/proof.md` and `<proofstage_ticket>`.
+
+## Commands
+
+- **ProofStage: Open Visual QA & Regression Studio** (`proofstage.openStudio`)
+- **ProofStage: Compile Active Journey to Playwright** (`proofstage.compileActiveJourney`)
+- **ProofStage: Rate 5 Stars ⭐** (`proofstage.rateExtension`)
+
+## Privacy & Pricing
+
+- 100% local PNG diffing, journey compilation, and trace analysis; screenshots and HTML never leave your computer.
+- 7-day full free trial, then one-time Pro purchase (¥59.9 / $29.9, no subscription).
+- Documentation: https://zhiyuanv.com/proofstage.html · Privacy Policy: https://zhiyuanv.com/software.html#proofstage-privacy

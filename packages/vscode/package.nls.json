@@ -1,0 +1,18 @@
+{
+  "displayName": "Visual QA, E2E & Regression · ProofStage",
+  "description": "Local visual regression diffing, Playwright user-journey compilation, DOM selector healing, and trace root-cause proof reports across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
+  "proofstage.openStudio.title": "ProofStage: Open Visual QA & Regression Studio",
+  "proofstage.compileActiveJourney.title": "ProofStage: Compile Active Journey to Playwright",
+  "proofstage.rateExtension.title": "ProofStage: Rate 5 Stars ⭐",
+  "walkthrough.title": "Get Started with ProofStage Visual QA & E2E in 30s",
+  "walkthrough.description": "Run perceptual PNG YIQ visual diffs, compile resilient Playwright journeys, heal broken selectors, and correlate failure traces locally.",
+  "walkthrough.stepVisual.title": "1. Compare Screenshots with Perceptual YIQ & Bounding Boxes",
+  "walkthrough.stepVisual.description": "Compare baseline vs candidate PNG screenshots locally in pure TypeScript with anti-aliasing tolerance, BFS bounding boxes, and diff heatmaps.",
+  "walkthrough.stepVisual.media": "walkthroughs/step-visual.en.md",
+  "walkthrough.stepJourney.title": "2. Compile Journeys & Heal Broken DOM Selectors",
+  "walkthrough.stepJourney.description": "Turn YAML/JSON user journeys into Playwright .spec.ts files preferring getByRole/getByLabel/getByTestId, and match broken selectors against updated HTML.\n[Compile Active Journey](command:proofstage.compileActiveJourney)",
+  "walkthrough.stepJourney.media": "walkthroughs/step-journey.en.md",
+  "walkthrough.stepProof.title": "3. Correlate Traces & Export PR Acceptance Proof",
+  "walkthrough.stepProof.description": "Pinpoint 4xx/5xx HTTP & console failures, inspect bounding boxes in the Studio, and copy a <proofstage_ticket> brief for your agent.\n[Open ProofStage Studio](command:proofstage.openStudio)",
+  "walkthrough.stepProof.media": "walkthroughs/step-proof.en.md"
+}
