@@ -1,5 +1,7 @@
 # Visual QA, E2E & Regression · ProofStage
 
+[![zhiyuanvision-lang/ProofStage MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/ProofStage/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/ProofStage)
+
 > **Local visual regression diffing (pure-TS PNG perceptual YIQ + bounding boxes), Playwright user-journey compilation, DOM selector healing, and failure trace root-cause PR proofs — 100% locally.**
 
 ![ProofStage Demo](assets/demo-proofstage-en.gif)
