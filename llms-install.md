@@ -1,4 +1,4 @@
-# Visual QA, E2E & Regression · ProofStage — One-Click MCP Installation Guide (`llms-install.md`)
+# Visual Regression & E2E Testing · ProofStage — One-Click MCP Installation Guide (`llms-install.md`)
 
 ProofStage (`proofstage-mcp`) is a 100% local Node.js (>= 24) MCP server and Visual QA studio for AI coding agents across Cursor, Claude Code, Codex, DeepSeek Harness (`dsh`), VS Code, and Google Antigravity. It runs pure-TypeScript PNG perceptual YIQ diffing with BFS bounding-box clustering, YAML/JSON journey-to-Playwright compilation, HTML DOM selector healing, and failure trace correlation with zero cloud screenshot uploads or LLM calls.
 

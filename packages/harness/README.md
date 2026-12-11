@@ -1,4 +1,4 @@
-# Visual QA, E2E & Regression · ProofStage (`dsh-proofstage`)
+# Visual Regression & E2E Testing · ProofStage (`dsh-proofstage`)
 
 Local visual regression diffing (pure-TS PNG perceptual YIQ + connected-component bounding boxes), declarative YAML/JSON user-journey to Playwright `.spec.ts` compilation, DOM selector healing, and failure trace correlation — 100% locally inside DeepSeek Harness.
 

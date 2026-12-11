@@ -1,6 +1,4 @@
-# Visual QA, E2E & Regression · ProofStage
-
-[![zhiyuanvision-lang/ProofStage MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/ProofStage/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/ProofStage)
+# Visual Regression & E2E Testing · ProofStage
 
 > **Local visual regression diffing (pure-TS PNG perceptual YIQ + bounding boxes), Playwright user-journey compilation, DOM selector healing, and failure trace root-cause PR proofs — 100% locally.**
 
@@ -37,7 +35,7 @@ npx -y proofstage-mcp@latest install --hosts antigravity
 
 ### VS Code / Cursor / Windsurf / TRAE
 
-Install **Visual QA, E2E & Regression · ProofStage** (`inkmap.proofstage-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.proofstage-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/proofstage-vscode).
+Install **Visual Regression & E2E Testing · ProofStage** (`inkmap.proofstage-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.proofstage-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/proofstage-vscode).
 
 ### ChatGPT & OpenAI Codex (Universal Agent Plugin & GitHub Marketplace)
 

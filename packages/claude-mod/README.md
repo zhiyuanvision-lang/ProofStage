@@ -1,4 +1,4 @@
-# Visual QA, E2E & Regression · ProofStage
+# Visual Regression & E2E Testing · ProofStage
 
 Full local plugin package for Claude Code (including bundled `bin/proofstage.cjs` and `.mcp.json`).
 

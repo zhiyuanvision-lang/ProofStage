@@ -1,4 +1,4 @@
-# 可视化验收与视觉回归测试 · ProofStage
+# 视觉回归测试与截图对比 · ProofStage
 
 纯本机驱动的可视化验收、E2E 旅程编译与视觉回归测试工作台：基于纯 TypeScript PNG YIQ 感知差分与连通域边界框聚类、YAML/JSON 旅程编译 Playwright 测试、DOM 断链选择器自愈与控制台/5xx 轨迹根因关联，数据全程不出本机。
 

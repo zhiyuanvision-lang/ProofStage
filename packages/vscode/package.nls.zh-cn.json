@@ -1,6 +1,6 @@
 {
-  "displayName": "可视化验收与视觉回归测试 · ProofStage",
-  "description": "纯本机视觉回归差分与 E2E 验收工作台：纯 TypeScript PNG YIQ 像素比对与回归区域边界框、YAML/JSON 旅程编译 Playwright、DOM 选择器自愈与 4xx/5xx 轨迹根因报告，数据不出本机。",
+  "displayName": "视觉回归测试与截图对比 · ProofStage",
+  "description": "视觉回归测试与截图对比：本机对比两张 PNG 截图并框出差异区域，把用户旅程生成 Playwright 自动化测试（E2E测试），给失效选择器自愈建议，把 4xx/5xx 报错对到步骤并生成验收报告，数据不出本机。",
   "proofstage.openStudio.title": "ProofStage: 打开可视化验收与回归工作台",
   "proofstage.compileActiveJourney.title": "ProofStage: 将当前旅程编译为 Playwright 测试",
   "proofstage.rateExtension.title": "ProofStage: 五星好评鼓励 ⭐",

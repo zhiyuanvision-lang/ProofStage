@@ -8,8 +8,8 @@
     {
       "name": "proofstage",
       "source": "./packages/claude-plugin",
-      "description": "Local visual regression diffing (PNG YIQ + bounding boxes), Playwright journey compiler, DOM selector healer, and trace root-cause PR proof for Cursor, Claude Code, Codex & VS Code — 100% locally.",
-      "version": "0.1.0",
+      "description": "Visual regression & E2E testing: screenshot diff two PNGs with changed regions boxed, compile user journeys into Playwright test code, run selector healing on broken locators, and tie 4xx/5xx errors to steps in a PR report. 100% local.",
+      "version": "0.1.1",
       "author": {
         "name": "Zhiyuan Vision",
         "email": "contact@zhiyuanv.com",
@@ -20,23 +20,33 @@
       "homepage": "https://zhiyuanv.com/proofstage.html",
       "repository": "https://github.com/zhiyuanvision-lang/ProofStage",
       "keywords": [
+        "visual regression",
+        "e2e testing",
+        "视觉回归测试",
+        "截图对比",
         "visual",
         "e2e",
         "regression",
-        "visual regression",
-        "visual testing",
-        "e2e testing",
-        "playwright",
+        "visual regression testing",
         "screenshot diff",
-        "perceptual diff",
-        "pixelmatch",
+        "screenshot comparison",
+        "pixel diff",
+        "visual testing",
+        "visual qa",
+        "playwright",
+        "playwright test",
         "selector healing",
         "self-healing selectors",
-        "trace viewer",
-        "qa automation",
+        "regression testing",
+        "视觉回归",
+        "E2E测试",
+        "自动化测试",
+        "选择器自愈",
+        "验收报告",
         "percy",
         "chromatic",
         "backstopjs",
+        "pixelmatch",
         "cursor",
         "claude",
         "claude code",
@@ -45,16 +55,12 @@
         "vscode",
         "antigravity",
         "mcp",
-        "视觉回归",
-        "自动化测试",
-        "选择器自愈",
-        "验收报告",
         "proofstage"
       ]
     }
   ],
   "metadata": {
-    "version": "0.1.0",
-    "description": "Local visual regression diffing (PNG YIQ + bounding boxes), Playwright journey compiler, DOM selector healer, and trace root-cause PR proof for Cursor, Claude Code, Codex & VS Code — 100% locally."
+    "version": "0.1.1",
+    "description": "Visual regression & E2E testing: screenshot diff two PNGs with changed regions boxed, compile user journeys into Playwright test code, run selector healing on broken locators, and tie 4xx/5xx errors to steps in a PR report. 100% local."
   }
 }

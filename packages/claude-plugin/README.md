@@ -1,4 +1,4 @@
-# Visual QA, E2E & Regression · ProofStage
+# Visual Regression & E2E Testing · ProofStage
 
 Pure-declarative visual QA, E2E journey structuring, selector resilience, and PR acceptance proof guidelines for AI coding agents — 100% locally.
 

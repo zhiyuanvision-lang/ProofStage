@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-11)
+
+- New store title "Visual Regression & E2E Testing · ProofStage", with a description and search keywords picked by what people type in each store.
+- Refreshed demo GIFs and social preview.
+
 ## 0.1.0 (2026-12-09)
 
 - Initial release of **Visual QA, E2E & Regression · ProofStage** across VS Code, Open VSX, Cursor, Claude Code, Codex, DeepSeek Harness (`dsh-proofstage`), Google Antigravity, and npm (`proofstage-mcp`).

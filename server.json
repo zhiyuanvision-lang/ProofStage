@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.zhiyuanvision-lang/proofstage",
-  "title": "Visual QA, E2E & Regression · ProofStage",
-  "description": "Local PNG visual diffing, Playwright journey compiler, selector healer & trace proof. 100% local.",
-  "version": "0.1.0",
+  "title": "Visual Regression & E2E Testing · ProofStage",
+  "description": "Visual regression testing: screenshot diff, Playwright E2E test generation and selector healing.",
+  "version": "0.1.1",
   "websiteUrl": "https://zhiyuanv.com/proofstage.html",
   "icons": [
     {
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "proofstage-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },

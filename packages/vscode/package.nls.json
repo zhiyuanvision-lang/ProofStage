@@ -1,6 +1,6 @@
 {
-  "displayName": "Visual QA, E2E & Regression · ProofStage",
-  "description": "Local visual regression diffing, Playwright user-journey compilation, DOM selector healing, and trace root-cause proof reports across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
+  "displayName": "Visual Regression & E2E Testing · ProofStage",
+  "description": "Visual regression & E2E testing: screenshot diff two PNGs with changed regions boxed, compile user journeys into Playwright test code, run selector healing on broken locators, and tie 4xx/5xx errors to steps in a PR report. 100% local.",
   "proofstage.openStudio.title": "ProofStage: Open Visual QA & Regression Studio",
   "proofstage.compileActiveJourney.title": "ProofStage: Compile Active Journey to Playwright",
   "proofstage.rateExtension.title": "ProofStage: Rate 5 Stars ⭐",

@@ -3,7 +3,7 @@ name: proofstage
 description: Structure visual regression checks, resilient Playwright user journeys (getByRole / getByLabel / getByTestId), DOM selector healing proposals, and failure trace root-cause reports for PR acceptance.
 ---
 
-# Visual QA, E2E & Regression · ProofStage
+# Visual Regression & E2E Testing · ProofStage
 
 ProofStage guides AI coding agents to verify UI changes systematically through perceptual visual regression checks, resilient Playwright user-journey specs, semantic selector repairs, and trace-correlated PR acceptance briefs.
 

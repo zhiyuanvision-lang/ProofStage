@@ -1,6 +1,6 @@
-# Visual QA, E2E & Regression · ProofStage
+# Visual Regression & E2E Testing · ProofStage
 
-**Local visual regression diffing, Playwright user-journey compilation, DOM selector healing, and trace root-cause proof reports across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.**
+**Visual regression & E2E testing: screenshot diff two PNGs with changed regions boxed, compile user journeys into Playwright test code, run selector healing on broken locators, and tie 4xx/5xx errors to steps in a PR report. 100% local.**
 
 ProofStage runs 100% locally on Node.js >= 24 with zero cloud screenshot uploads or native C++ image dependencies.
 
