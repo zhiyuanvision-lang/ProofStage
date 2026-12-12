@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (2026-12-12)
+
+- The first paid command says the trial has started. Healing selectors and visual compare still run when the home directory cannot be written.
+
 ## 0.1.1 (2026-12-11)
 
 - New store title "Visual Regression & E2E Testing · ProofStage", with a description and search keywords picked by what people type in each store.

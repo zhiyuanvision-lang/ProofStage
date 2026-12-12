@@ -54,7 +54,7 @@ Compare screenshots, compile a YAML journey into Playwright, heal broken selecto
 npx -y proofstage-mcp@latest compare --baseline before.png --candidate after.png --json
 npx -y proofstage-mcp@latest compile --journey journey.yaml
 npx -y proofstage-mcp@latest heal --html new.html --selectors "#submit-btn,.btn-pay-old"
-npx -y proofstage-mcp@latest proof --repo . --write
+npx -y proofstage-mcp@latest proof --repo . --write   # uses shots/before.png + shots/after.png if present, or pass --baseline / --candidate
 npx -y proofstage-mcp@latest serve --open
 ```
 
@@ -82,7 +82,8 @@ Optional environment variables:
 ## Pricing & Privacy
 
 - **100% Local**: Zero screenshot uploads, zero cloud telemetry on test artifacts, zero native C++ addons.
-- **7-Day Free Trial**: Full functionality for 7 days, then one-time Pro purchase (¥59.9 / $29.9, no subscription).
+- **7-Day Free Trial**: Full functionality for 7 days, then one-time Pro purchase (no subscription). The 7 days start the first time a ProofStage feature runs on this computer (`compare`, `compile`, `heal`, `proof`, or the same tools through MCP, the Studio or an editor); `version`, `--help` and `install` do not start it. The start time is kept in `trial-start` under `~/.proofstage` (or `PROOFSTAGE_HOME`).
+- **Price by edition**: ¥59.9 in the Chinese edition (WeChat Pay), $29.9 in the international edition (card). The edition, and so the language and the one price the Studio shows, follows the computer's time zone and system language; set `PROOFSTAGE_LOCALE=zh` or `en` to choose.
 
 ## Links
 

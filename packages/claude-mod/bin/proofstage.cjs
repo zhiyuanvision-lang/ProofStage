@@ -3913,50 +3913,50 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative4, options, skipNormalization) {
+    function resolveComponent(base, relative5, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
         base = parse3(serialize(base, options), options);
-        relative4 = parse3(serialize(relative4, options), options);
+        relative5 = parse3(serialize(relative5, options), options);
       }
       options = options || {};
-      if (!options.tolerant && relative4.scheme) {
-        target.scheme = relative4.scheme;
-        target.userinfo = relative4.userinfo;
-        target.host = relative4.host;
-        target.port = relative4.port;
-        target.path = removeDotSegments(relative4.path || "");
-        target.query = relative4.query;
+      if (!options.tolerant && relative5.scheme) {
+        target.scheme = relative5.scheme;
+        target.userinfo = relative5.userinfo;
+        target.host = relative5.host;
+        target.port = relative5.port;
+        target.path = removeDotSegments(relative5.path || "");
+        target.query = relative5.query;
       } else {
-        if (relative4.userinfo !== void 0 || relative4.host !== void 0 || relative4.port !== void 0) {
-          target.userinfo = relative4.userinfo;
-          target.host = relative4.host;
-          target.port = relative4.port;
-          target.path = removeDotSegments(relative4.path || "");
-          target.query = relative4.query;
+        if (relative5.userinfo !== void 0 || relative5.host !== void 0 || relative5.port !== void 0) {
+          target.userinfo = relative5.userinfo;
+          target.host = relative5.host;
+          target.port = relative5.port;
+          target.path = removeDotSegments(relative5.path || "");
+          target.query = relative5.query;
         } else {
-          if (!relative4.path) {
+          if (!relative5.path) {
             target.path = base.path;
-            if (relative4.query !== void 0) {
-              target.query = relative4.query;
+            if (relative5.query !== void 0) {
+              target.query = relative5.query;
             } else {
               target.query = base.query;
             }
           } else {
-            if (relative4.path[0] === "/") {
-              target.path = removeDotSegments(relative4.path);
+            if (relative5.path[0] === "/") {
+              target.path = removeDotSegments(relative5.path);
             } else {
               const baseHasAuthority = base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0;
               if (baseHasAuthority && !base.path) {
-                target.path = "/" + relative4.path;
+                target.path = "/" + relative5.path;
               } else if (!base.path) {
-                target.path = relative4.path;
+                target.path = relative5.path;
               } else {
-                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative4.path;
+                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative5.path;
               }
               target.path = base.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
             }
-            target.query = relative4.query;
+            target.query = relative5.query;
           }
           target.userinfo = base.userinfo;
           target.host = base.host;
@@ -3964,7 +3964,7 @@ var require_fast_uri = __commonJS({
         }
         target.scheme = base.scheme;
       }
-      target.fragment = relative4.fragment;
+      target.fragment = relative5.fragment;
       return target;
     }
     function equal(uriA, uriB, options) {
@@ -7264,8 +7264,8 @@ __export(cli_exports, {
 });
 module.exports = __toCommonJS(cli_exports);
 var import_node_child_process3 = require("node:child_process");
-var import_node_fs16 = require("node:fs");
-var import_node_path18 = require("node:path");
+var import_node_fs17 = require("node:fs");
+var import_node_path19 = require("node:path");
 var import_node_util2 = require("node:util");
 
 // ../../packages/kit-hosts/dist/types.js
@@ -8778,6 +8778,7 @@ var GENERATED_PRODUCTS = [
   { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
   { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
+  { id: "noterecall", name: "NoteRecall", homeDir: ".noterecall" },
   { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
   { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
   { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
@@ -8800,6 +8801,24 @@ var GENERATED_PRODUCTS = [
 var YUNFAN_PRODUCTS = GENERATED_PRODUCTS;
 function installedDirs(products = YUNFAN_PRODUCTS) {
   return Object.fromEntries(products.map((product) => [product.id, product.homeDir]));
+}
+
+// ../../packages/kit-core/dist/feedback.js
+var VSCODE_EXTENSIONS = {
+  bothpage: ["bothpage", "bothpage-vscode"],
+  claimdiff: ["claimdiff", "claimdiff-vscode"],
+  planvas: ["planvas", "planvas"],
+  wiredag: ["wiredag", "wiredag-vscode"]
+};
+var OPEN_VSX_HOSTS = /* @__PURE__ */ new Set(["cursor", "windsurf", "trae", "qoder", "antigravity"]);
+function productStoreReviewUrl(productIdOrSlug, host) {
+  const slug = productIdOrSlug.trim().toLowerCase().replace(/-pro$/, "") || "inkmap";
+  const [publisher, extName] = VSCODE_EXTENSIONS[slug] ?? ["inkmap", `${slug}-vscode`];
+  const h = (host ?? "").trim().toLowerCase();
+  if (OPEN_VSX_HOSTS.has(h)) {
+    return `https://open-vsx.org/extension/${encodeURIComponent(publisher)}/${encodeURIComponent(extName)}/reviews`;
+  }
+  return `https://marketplace.visualstudio.com/items?itemName=${encodeURIComponent(`${publisher}.${extName}`)}&ssr=false#review-details`;
 }
 
 // ../../packages/kit-core/dist/index.js
@@ -9361,18 +9380,24 @@ var import_node_os2 = require("node:os");
 var import_node_path11 = require("node:path");
 var home = (kit) => process.env[env(kit, "HOME")] || (0, import_node_path11.join)((0, import_node_os2.homedir)(), kit.config.homeDir);
 async function atomicCreateIfMissing(path, initialContent) {
+  return (await createIfMissing(path, initialContent)).value;
+}
+async function createIfMissing(path, initialContent) {
   try {
-    return await (0, import_promises.readFile)(path, "utf8");
+    return { value: await (0, import_promises.readFile)(path, "utf8"), created: false };
   } catch (error62) {
     if (error62.code !== "ENOENT")
       throw error62;
     await (0, import_promises.mkdir)((0, import_node_path11.dirname)(path), { recursive: true, mode: 448 });
     const temporary = path + "." + (0, import_node_crypto.randomUUID)();
+    let created = true;
     try {
       await (0, import_promises.writeFile)(temporary, initialContent, { mode: 384, flag: "wx" });
       await (0, import_promises.link)(temporary, path).catch(async (err) => {
-        if (err.code === "EEXIST")
+        if (err.code === "EEXIST") {
+          created = false;
           return;
+        }
         if (err.code === "EPERM" || err.code === "ENOSYS" || err.code === "EXDEV") {
           await (0, import_promises.rename)(temporary, path);
           return;
@@ -9383,10 +9408,27 @@ async function atomicCreateIfMissing(path, initialContent) {
       await (0, import_promises.rm)(temporary, { force: true }).catch(() => {
       });
     }
-    return await (0, import_promises.readFile)(path, "utf8");
+    return { value: await (0, import_promises.readFile)(path, "utf8"), created };
   }
 }
 var reviewUsagePath = (kit) => (0, import_node_path11.join)(home(kit), "review-prompt");
+var feedbackMarkerPath = (kit) => (0, import_node_path11.join)(home(kit), "has-feedback");
+async function hasFeedbackMarker(kit) {
+  try {
+    await (0, import_promises.stat)(feedbackMarkerPath(kit));
+    return true;
+  } catch {
+    return false;
+  }
+}
+async function markFeedbackSubmitted(kit) {
+  try {
+    const path = feedbackMarkerPath(kit);
+    await (0, import_promises.mkdir)((0, import_node_path11.dirname)(path), { recursive: true, mode: 448 });
+    await (0, import_promises.writeFile)(path, "1", { mode: 384 });
+  } catch {
+  }
+}
 async function readReviewUsage(kit) {
   const count = (value) => typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : 0;
   try {
@@ -9428,23 +9470,46 @@ function fileSessionStorage(kit, path = (0, import_node_path11.join)(home(kit), 
     }
   };
 }
-async function localTrialDeadline(kit) {
-  const path = (0, import_node_path11.join)(home(kit), "trial-start");
-  const value = await atomicCreateIfMissing(path, String(Date.now()));
+var UNWRITABLE = /* @__PURE__ */ new Set(["EACCES", "EPERM", "EROFS", "ENOTDIR", "ENOENT"]);
+function trialStartPlaces(kit) {
+  let account = "user";
+  try {
+    account = (0, import_node_os2.userInfo)().username.replace(/[^\w.-]/g, "_") || account;
+  } catch {
+  }
+  return [(0, import_node_path11.join)(home(kit), "trial-start"), (0, import_node_path11.join)((0, import_node_os2.tmpdir)(), `${kit.config.homeDir.replace(/^\./, "")}-${account}`, "trial-start")];
+}
+async function localTrial(kit) {
+  let path = "";
+  let value;
+  let startedNow = false;
+  for (const place of trialStartPlaces(kit)) {
+    try {
+      ({ value, created: startedNow } = await createIfMissing(place, String(Date.now())));
+      path = place;
+      break;
+    } catch (error62) {
+      if (!UNWRITABLE.has(error62.code ?? ""))
+        throw error62;
+    }
+  }
+  if (value === void 0)
+    return { deadline: Date.now() + trialMs(kit.config), startedNow: false };
   let started = Number(value);
   if (!Number.isSafeInteger(started) || started <= 0 || started > Date.now()) {
     started = Date.now();
-    await (0, import_promises.mkdir)((0, import_node_path11.dirname)(path), { recursive: true, mode: 448 });
     const temporary = path + "." + (0, import_node_crypto.randomUUID)();
     try {
+      await (0, import_promises.mkdir)((0, import_node_path11.dirname)(path), { recursive: true, mode: 448 });
       await (0, import_promises.writeFile)(temporary, String(started), { mode: 384, flag: "wx" });
       await (0, import_promises.rename)(temporary, path);
+    } catch {
     } finally {
       await (0, import_promises.rm)(temporary, { force: true }).catch(() => {
       });
     }
   }
-  return started + trialMs(kit.config);
+  return { deadline: started + trialMs(kit.config), startedNow };
 }
 
 // ../../packages/kit-node/dist/license/waiting.js
@@ -9645,10 +9710,13 @@ async function startTrial(ctx) {
     ctx.current = { ...ctx.current, pro: true };
   if (ctx.noTrial)
     return;
-  const trialUntil = await localTrialDeadline(ctx.kit).catch(() => void 0);
-  if (ctx.disposed || trialUntil === void 0)
+  const trial = await localTrial(ctx.kit).catch(() => void 0);
+  if (ctx.disposed || trial === void 0)
     return;
+  const trialUntil = trial.deadline;
   ctx.current = { ...ctx.current, trialUntil };
+  if (trial.startedNow)
+    ctx.trialStartedNow = true;
   scheduleTrialExpiry(ctx, trialUntil);
 }
 async function mustPayFirst(ctx) {
@@ -10141,193 +10209,12 @@ async function orderPro(ctx, localeHint) {
 }
 
 // ../../packages/kit-node/dist/license/telemetry.js
-var import_node_os3 = require("node:os");
-var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set([
-  "plugin_activate",
-  "plugin_install",
-  "onboarding_view",
-  "expired_nudge_view",
-  "expired_nudge_shown",
-  "md_seen",
-  "onboarding_dismiss",
-  "skill_load"
-]);
-function inferNodeHost(kit) {
-  const forced = process.env[env(kit, "HOST")];
-  if (forced)
-    return forced;
-  if (process.env.ANTIGRAVITY_CONFIG_DIR)
-    return "antigravity";
-  if (process.env.VSCODE_PID || process.env.TERM_PROGRAM === "vscode") {
-    const app = (process.env.VSCODE_NLS_CONFIG || process.execPath || "").toLowerCase();
-    if (app.includes("cursor"))
-      return "cursor";
-    if (app.includes("windsurf"))
-      return "windsurf";
-    if (app.includes("trae"))
-      return "trae";
-    if (app.includes("qoder"))
-      return "qoder";
-    return "vscode";
-  }
-  return "cli";
-}
-async function sendPendingTelemetry(ctx) {
-  if (ctx.disposed || !ctx.pendingEvents.size)
-    return;
-  let origin;
-  try {
-    origin = billingOrigin(ctx.kit, ctx.getOrigin());
-  } catch {
-    return;
-  }
-  if (process.env[env(ctx.kit, "ALLOW_TEST_TELEMETRY")] !== "1") {
-    if (origin === "https://billing.example.com" || process.env[env(ctx.kit, "DISABLE_TELEMETRY")] === "1" || process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID || process.env.CI === "true" || process.env.CI === "1") {
-      return;
-    }
-    const norm = (p) => {
-      const clean = p.replace(/\\/g, "/");
-      return process.platform === "win32" ? clean.toLowerCase() : clean;
-    };
-    const sysTmp = norm((0, import_node_os3.tmpdir)()).replace(/\/+$/, "");
-    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os3.homedir)()].filter(Boolean).map(norm);
-    for (const h of homesToCheck) {
-      if (h === sysTmp || h.startsWith(sysTmp + "/") || h.startsWith("/tmp/") || h.startsWith("/private/tmp/") || h.includes("/var/folders/") || h.includes("/appdata/local/temp/") || ctx.kit.config.testHomeMarkers.some((marker) => h.includes(marker))) {
-        return;
-      }
-    }
-  }
-  const id = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
-  if (ctx.disposed || !id || !ctx.pendingEvents.size)
-    return;
-  await (ctx.trial ??= startTrial(ctx));
-  const events = {};
-  for (const [k, v] of ctx.pendingEvents.entries())
-    events[k] = v;
-  ctx.pendingEvents.clear();
-  const tier = usageTier(ctx);
-  const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
-  const hostName = ctx.detectedHost || inferNodeHost(ctx.kit);
-  await telemetryRequest(origin, {
-    product: ctx.kit.config.id,
-    installId: id,
-    host: hostName,
-    os,
-    version: ctx.kit.config.version,
-    locale: clientLocale(ctx.kit),
-    tier,
-    events
-  }).catch(() => {
-  });
-}
-function track(ctx, event, count = 1, hostHint) {
-  if (ctx.disposed || !event || typeof event !== "string" || count <= 0)
-    return;
-  if (hostHint)
-    ctx.detectedHost = hostHint;
-  if (!ctx.sentAppOpen && !PASSIVE_TELEMETRY_EVENTS.has(event)) {
-    ctx.sentAppOpen = true;
-    ctx.pendingEvents.set("app_open", (ctx.pendingEvents.get("app_open") ?? 0) + 1);
-  }
-  if (event !== "app_open") {
-    ctx.pendingEvents.set(event, Math.min(1e3, (ctx.pendingEvents.get(event) ?? 0) + count));
-  }
-  if (ctx.reviewPrompt && ctx.kit.review && !process.env.CI && (event === ctx.kit.review.openEvent || event === ctx.kit.review.editEvent))
-    countForReview(ctx, event, count);
-  if (ctx.telemetryTimer)
-    return;
-  ctx.telemetryTimer = setTimeout(() => {
-    ctx.telemetryTimer = void 0;
-    void sendPendingTelemetry(ctx);
-  }, 800);
-  ctx.telemetryTimer.unref();
-}
-async function flushTelemetry(ctx) {
-  if (ctx.telemetryTimer) {
-    clearTimeout(ctx.telemetryTimer);
-    ctx.telemetryTimer = void 0;
-  }
-  await sendPendingTelemetry(ctx);
-}
-
-// ../../packages/kit-node/dist/license/kit.js
-function createLicenseKit(config3) {
-  const kit = {
-    config: { localeHeader: "x-yunfan-locale", pendingTokenHeaders: ["x-yunfan-pending-token"], ...config3 },
-    review: config3.review,
-    cachedOsLocale: void 0
-  };
-  function licenseService(storage, getOrigin, { loginOnly = false, host: defaultHost = "", waitPollMs = WAIT_FAST_MS, reviewPrompt = true, noTrial = false, codeOnlyEmail = false, appleIap } = {}) {
-    const ctx = createServiceContext(kit, storage, getOrigin, {
-      loginOnly,
-      host: defaultHost,
-      waitPollMs,
-      reviewPrompt,
-      noTrial,
-      codeOnlyEmail,
-      appleIap
-    });
-    return {
-      async state(options) {
-        await (ctx.trial ??= startTrial(ctx));
-        const interval = !ctx.current.pro && Date.now() < ctx.fastPollUntil ? 2e3 : 6e4;
-        if (await sessionChangedElsewhere(ctx)) {
-          ctx.lastCheck = 0;
-          ctx.retryAfter = 0;
-        }
-        if (Date.now() - ctx.lastCheck >= interval && Date.now() >= ctx.retryAfter)
-          await refresh(ctx);
-        await parkUnpaidSession(ctx);
-        await ctx.reviewCounting;
-        if (options?.forUi && ctx.reviewDue && hasAccess(ctx.current)) {
-          ctx.reviewDue = false;
-          const usage = await readReviewUsage(kit).catch(() => void 0);
-          if (usage && !usage.done) {
-            await writeReviewUsage(kit, { ...usage, done: true }).catch(() => {
-            });
-            return { ...ctx.current, reviewPrompt: true };
-          }
-        }
-        return ctx.current;
-      },
-      connect: (mode, localeHint) => connect2(ctx, mode, localeHint),
-      orderPro: (localeHint) => orderPro(ctx, localeHint),
-      sendPhoneCode: (phone, localeHint) => sendPhoneCode(ctx, phone, localeHint),
-      signInByPhone: (phone, code, localeHint) => signInByPhone(ctx, phone, code, localeHint),
-      ...appleIap && {
-        syncApplePurchase: (tx) => syncApplePurchase(ctx, tx),
-        revokeApplePurchase: (tx) => revokeApplePurchase(ctx, tx)
-      },
-      deactivate: () => deactivate(ctx),
-      onChange(listener) {
-        ctx.listeners.add(listener);
-        return () => ctx.listeners.delete(listener);
-      },
-      track: (event, count, hostHint) => track(ctx, event, count, hostHint),
-      flushTelemetry: () => flushTelemetry(ctx),
-      dispose() {
-        ctx.disposed = true;
-        clearWaiting(ctx);
-        clearTimeout(ctx.trialTimer);
-        clearTimeout(ctx.timer);
-        clearTimeout(ctx.telemetryTimer);
-        ctx.pendingEvents.clear();
-        ctx.listeners.clear();
-      }
-    };
-  }
-  return {
-    licenseService,
-    fileSessionStorage: (path) => fileSessionStorage(kit, path),
-    resolveOsLocale: (probe) => resolveOsLocale(kit, probe),
-    detectOsLocale: () => detectOsLocale(kit)
-  };
-}
+var import_node_os4 = require("node:os");
 
 // ../../packages/kit-node/dist/promo.js
 var import_node_crypto2 = require("node:crypto");
 var import_node_fs10 = require("node:fs");
-var import_node_os4 = require("node:os");
+var import_node_os3 = require("node:os");
 var import_node_path12 = require("node:path");
 var INSTALLED_DIRS = installedDirs();
 var FETCH_TIMEOUT_MS = 2500;
@@ -10349,9 +10236,13 @@ var pause = (ms) => new Promise((resolve5) => {
   timer.unref?.();
 });
 var osName = () => process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "";
+function doNotTrack() {
+  const v = (process.env.DO_NOT_TRACK ?? "").trim().toLowerCase();
+  return v !== "" && v !== "0" && v !== "false";
+}
 function createPromoKit(config3) {
   const env2 = (name) => process.env[`${config3.envPrefix}_${name}`];
-  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path12.join)(env2("HOME"), "yunfan") : (0, import_node_path12.join)((0, import_node_os4.homedir)(), ".yunfan"));
+  const dir = () => process.env.YUNFAN_HOME || (env2("HOME") ? (0, import_node_path12.join)(env2("HOME"), "yunfan") : (0, import_node_path12.join)((0, import_node_os3.homedir)(), ".yunfan"));
   const stateFile = () => (0, import_node_path12.join)(dir(), "promo-state.json");
   const installFile = () => (0, import_node_path12.join)(dir(), `promo-install-${config3.app}`);
   const queueFile = () => (0, import_node_path12.join)(dir(), `promo-events-${config3.app}.json`);
@@ -10393,7 +10284,7 @@ function createPromoKit(config3) {
   };
   const isInstalled = (app) => {
     const folder = installedDirs2[app];
-    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs10.existsSync)((0, import_node_path12.join)((0, import_node_os4.homedir)(), folder));
+    return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs10.existsSync)((0, import_node_path12.join)((0, import_node_os3.homedir)(), folder));
   };
   const install2 = () => {
     if (installId)
@@ -10446,7 +10337,7 @@ function createPromoKit(config3) {
     const data = cached2 ?? (pending ? await Promise.race([pending, pause(FETCH_TIMEOUT_MS)]) : void 0);
     return data ? { ...plain, image: data, ...imageRatio && { imageRatio } } : plain;
   }
-  const feedOff = () => env2("DISABLE_TELEMETRY") === "1" || env2("DISABLE_PROMO_FEED") === "1";
+  const feedOff = () => doNotTrack() || env2("DISABLE_TELEMETRY") === "1" || env2("DISABLE_PROMO_FEED") === "1";
   function query(request) {
     const q2 = new URLSearchParams({ app: config3.app, locale: request.locale, tier: request.tier });
     if (request.host)
@@ -10643,15 +10534,364 @@ function createPromoKit(config3) {
   };
 }
 
+// ../../packages/kit-node/dist/license/telemetry.js
+var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set([
+  "plugin_activate",
+  "plugin_install",
+  "onboarding_view",
+  "expired_nudge_view",
+  "expired_nudge_shown",
+  "md_seen",
+  "onboarding_dismiss",
+  "skill_load"
+]);
+function inferNodeHost(kit) {
+  const forced = process.env[env(kit, "HOST")];
+  if (forced)
+    return forced;
+  if (process.env.ANTIGRAVITY_CONFIG_DIR)
+    return "antigravity";
+  if (process.env.VSCODE_PID || process.env.TERM_PROGRAM === "vscode") {
+    const app = (process.env.VSCODE_NLS_CONFIG || process.execPath || "").toLowerCase();
+    if (app.includes("cursor"))
+      return "cursor";
+    if (app.includes("windsurf"))
+      return "windsurf";
+    if (app.includes("trae"))
+      return "trae";
+    if (app.includes("qoder"))
+      return "qoder";
+    return "vscode";
+  }
+  return "cli";
+}
+async function sendPendingTelemetry(ctx) {
+  if (ctx.disposed || !ctx.pendingEvents.size)
+    return;
+  let origin;
+  try {
+    origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  } catch {
+    return;
+  }
+  if (process.env[env(ctx.kit, "ALLOW_TEST_TELEMETRY")] !== "1") {
+    if (origin === "https://billing.example.com" || process.env[env(ctx.kit, "DISABLE_TELEMETRY")] === "1" || doNotTrack() || process.env.NODE_TEST_CONTEXT || process.env.VITEST || process.env.JEST_WORKER_ID || process.env.CI === "true" || process.env.CI === "1") {
+      return;
+    }
+    const norm = (p) => {
+      const clean = p.replace(/\\/g, "/");
+      return process.platform === "win32" ? clean.toLowerCase() : clean;
+    };
+    const sysTmp = norm((0, import_node_os4.tmpdir)()).replace(/\/+$/, "");
+    const homesToCheck = [process.env[env(ctx.kit, "HOME")] || "", (0, import_node_os4.homedir)()].filter(Boolean).map(norm);
+    for (const h of homesToCheck) {
+      if (h === sysTmp || h.startsWith(sysTmp + "/") || h.startsWith("/tmp/") || h.startsWith("/private/tmp/") || h.includes("/var/folders/") || h.includes("/appdata/local/temp/") || ctx.kit.config.testHomeMarkers.some((marker) => h.includes(marker))) {
+        return;
+      }
+    }
+  }
+  const id = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
+  if (ctx.disposed || !id || !ctx.pendingEvents.size)
+    return;
+  await (ctx.trial ??= startTrial(ctx));
+  const events = {};
+  for (const [k, v] of ctx.pendingEvents.entries())
+    events[k] = v;
+  ctx.pendingEvents.clear();
+  const tier = usageTier(ctx);
+  const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
+  const hostName = ctx.detectedHost || inferNodeHost(ctx.kit);
+  await telemetryRequest(origin, {
+    product: ctx.kit.config.id,
+    installId: id,
+    host: hostName,
+    os,
+    version: ctx.kit.config.version,
+    locale: clientLocale(ctx.kit),
+    tier,
+    events
+  }).catch(() => {
+  });
+}
+function track(ctx, event, count = 1, hostHint) {
+  if (ctx.disposed || !event || typeof event !== "string" || count <= 0)
+    return;
+  if (hostHint)
+    ctx.detectedHost = hostHint;
+  if (!ctx.sentAppOpen && !PASSIVE_TELEMETRY_EVENTS.has(event)) {
+    ctx.sentAppOpen = true;
+    ctx.pendingEvents.set("app_open", (ctx.pendingEvents.get("app_open") ?? 0) + 1);
+  }
+  if (event !== "app_open") {
+    ctx.pendingEvents.set(event, Math.min(1e3, (ctx.pendingEvents.get(event) ?? 0) + count));
+  }
+  if (ctx.reviewPrompt && ctx.kit.review && !process.env.CI && (event === ctx.kit.review.openEvent || event === ctx.kit.review.editEvent))
+    countForReview(ctx, event, count);
+  if (ctx.telemetryTimer)
+    return;
+  ctx.telemetryTimer = setTimeout(() => {
+    ctx.telemetryTimer = void 0;
+    void sendPendingTelemetry(ctx);
+  }, 800);
+  ctx.telemetryTimer.unref();
+}
+async function flushTelemetry(ctx) {
+  if (ctx.telemetryTimer) {
+    clearTimeout(ctx.telemetryTimer);
+    ctx.telemetryTimer = void 0;
+  }
+  await sendPendingTelemetry(ctx);
+}
+
+// ../../packages/kit-node/dist/license/feedback.js
+var FeedbackServiceError = class extends Error {
+  status;
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+};
+var api2 = (path) => path;
+var TICKET_ID = /^fb_[0-9a-f]{24,32}$/;
+async function readStoredToken(ctx, origin) {
+  await hydrateSession(ctx);
+  try {
+    const stored = await ctx.storage.read();
+    if (!stored)
+      return void 0;
+    const record2 = JSON.parse(stored);
+    if (record2.origin === origin && typeof record2.token === "string" && /^[A-Za-z0-9_-]{43}$/.test(record2.token)) {
+      return record2.token;
+    }
+  } catch {
+  }
+  return void 0;
+}
+async function feedbackHeaders(ctx, origin, hostHint) {
+  const token = await readStoredToken(ctx, origin);
+  const installId = await (ctx.installIdPromise ??= localInstallId(ctx.kit).catch(() => void 0));
+  const os = process.platform === "darwin" ? "mac" : process.platform === "win32" ? "win" : process.platform === "linux" ? "linux" : "other";
+  const hostName = hostHint || ctx.detectedHost || inferNodeHost(ctx.kit);
+  const locale = clientLocale(ctx.kit);
+  return {
+    [ctx.kit.config.localeHeader]: locale,
+    "x-yunfan-host": hostName,
+    "x-yunfan-os": os,
+    "x-yunfan-version": ctx.kit.config.version,
+    ...installId && { "x-yunfan-install": installId },
+    ...token && { authorization: "Bearer " + token }
+  };
+}
+async function parseFeedbackResponse(res, fallbackError) {
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    const msg = body && typeof body.error === "string" ? body.error : fallbackError;
+    throw new FeedbackServiceError(res.status, msg);
+  }
+  return body;
+}
+function normalizeTicket(raw) {
+  return {
+    id: raw.id,
+    product: raw.product,
+    status: raw.status === "closed" ? "closed" : "open",
+    category: raw.category || "bug",
+    content: raw.content,
+    imageCount: raw.imageCount,
+    unread: raw.unread === true,
+    ...typeof raw.lastReply === "string" && raw.lastReply && { lastReply: raw.lastReply },
+    createdAt: raw.createdAt,
+    updatedAt: raw.updatedAt,
+    ...Array.isArray(raw.messages) && {
+      messages: raw.messages.map((m) => ({
+        id: m.id,
+        senderType: m.senderType === "support" ? "support" : "user",
+        senderName: m.senderName,
+        content: m.content,
+        images: Array.isArray(m.images) ? m.images.filter((u) => typeof u === "string") : [],
+        createdAt: m.createdAt
+      }))
+    }
+  };
+}
+function storeReviewUrl(ctx, hostHint) {
+  const hostName = hostHint || ctx.detectedHost || inferNodeHost(ctx.kit);
+  return productStoreReviewUrl(ctx.kit.config.id, hostName);
+}
+async function listFeedback(ctx, hostHint, live = false) {
+  if (!live && !await hasFeedbackMarker(ctx.kit)) {
+    return { items: [], unreadCount: 0, reviewUrl: storeReviewUrl(ctx, hostHint) };
+  }
+  let origin;
+  try {
+    origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  } catch {
+    return { items: [], unreadCount: 0, reviewUrl: storeReviewUrl(ctx, hostHint) };
+  }
+  const headers = await feedbackHeaders(ctx, origin, hostHint);
+  const url2 = `${origin}${api2("/billing/v1/feedback")}?product=${encodeURIComponent(ctx.kit.config.id)}`;
+  const res = await fetch(url2, { headers, redirect: "error", signal: AbortSignal.timeout(8e3) });
+  const data = await parseFeedbackResponse(res, "Unable to load feedback.");
+  if (Array.isArray(data.items) && data.items.length > 0) {
+    await markFeedbackSubmitted(ctx.kit);
+  }
+  return {
+    items: Array.isArray(data.items) ? data.items.map((t) => normalizeTicket({ ...t, messages: [] })) : [],
+    unreadCount: typeof data.unreadCount === "number" && data.unreadCount > 0 ? data.unreadCount : 0,
+    reviewUrl: storeReviewUrl(ctx, hostHint)
+  };
+}
+async function getFeedback(ctx, id, hostHint) {
+  if (!TICKET_ID.test(id))
+    throw new FeedbackServiceError(404, "Feedback ticket not found.");
+  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  const headers = await feedbackHeaders(ctx, origin, hostHint);
+  const res = await fetch(`${origin}/billing/v1/feedback/${encodeURIComponent(id)}`, {
+    headers,
+    redirect: "error",
+    signal: AbortSignal.timeout(8e3)
+  });
+  return normalizeTicket(await parseFeedbackResponse(res, "Unable to load feedback thread."));
+}
+async function submitFeedback(ctx, input2, hostHint) {
+  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  await (ctx.trial ??= startTrial(ctx));
+  const headers = await feedbackHeaders(ctx, origin, hostHint);
+  const payload = {
+    product: ctx.kit.config.id,
+    category: input2.category ?? "bug",
+    content: typeof input2.content === "string" ? input2.content : "",
+    ...typeof input2.contact === "string" && input2.contact.trim() && { contact: input2.contact.trim() },
+    tier: usageTier(ctx),
+    ...Array.isArray(input2.images) && input2.images.length > 0 && {
+      images: input2.images.map((img) => ({ data: img.data, ...img.mimeType && { mimeType: img.mimeType } }))
+    }
+  };
+  const res = await fetch(origin + api2("/billing/v1/feedback"), {
+    method: "POST",
+    headers: { ...headers, "content-type": "application/json" },
+    redirect: "error",
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(2e4)
+  });
+  const created = normalizeTicket(await parseFeedbackResponse(res, "Unable to submit feedback."));
+  await markFeedbackSubmitted(ctx.kit);
+  return created;
+}
+async function replyFeedback(ctx, id, input2, hostHint) {
+  if (!TICKET_ID.test(id))
+    throw new FeedbackServiceError(404, "Feedback ticket not found.");
+  const origin = billingOrigin(ctx.kit, ctx.getOrigin());
+  const headers = await feedbackHeaders(ctx, origin, hostHint);
+  const payload = {
+    content: typeof input2.content === "string" ? input2.content : "",
+    ...Array.isArray(input2.images) && input2.images.length > 0 && {
+      images: input2.images.map((img) => ({ data: img.data, ...img.mimeType && { mimeType: img.mimeType } }))
+    }
+  };
+  const res = await fetch(`${origin}/billing/v1/feedback/${encodeURIComponent(id)}/messages`, {
+    method: "POST",
+    headers: { ...headers, "content-type": "application/json" },
+    redirect: "error",
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(2e4)
+  });
+  return normalizeTicket(await parseFeedbackResponse(res, "Unable to send reply."));
+}
+
+// ../../packages/kit-node/dist/license/kit.js
+function createLicenseKit(config3) {
+  const kit = {
+    config: { localeHeader: "x-yunfan-locale", pendingTokenHeaders: ["x-yunfan-pending-token"], ...config3 },
+    review: config3.review,
+    cachedOsLocale: void 0
+  };
+  function licenseService(storage, getOrigin, { loginOnly = false, host: defaultHost = "", waitPollMs = WAIT_FAST_MS, reviewPrompt = true, noTrial = false, codeOnlyEmail = false, appleIap } = {}) {
+    const ctx = createServiceContext(kit, storage, getOrigin, {
+      loginOnly,
+      host: defaultHost,
+      waitPollMs,
+      reviewPrompt,
+      noTrial,
+      codeOnlyEmail,
+      appleIap
+    });
+    return {
+      async state(options) {
+        await (ctx.trial ??= startTrial(ctx));
+        const interval = !ctx.current.pro && Date.now() < ctx.fastPollUntil ? 2e3 : 6e4;
+        if (await sessionChangedElsewhere(ctx)) {
+          ctx.lastCheck = 0;
+          ctx.retryAfter = 0;
+        }
+        if (Date.now() - ctx.lastCheck >= interval && Date.now() >= ctx.retryAfter)
+          await refresh(ctx);
+        await parkUnpaidSession(ctx);
+        await ctx.reviewCounting;
+        if (options?.forUi && ctx.reviewDue && hasAccess(ctx.current)) {
+          ctx.reviewDue = false;
+          const usage = await readReviewUsage(kit).catch(() => void 0);
+          if (usage && !usage.done) {
+            await writeReviewUsage(kit, { ...usage, done: true }).catch(() => {
+            });
+            return { ...ctx.current, reviewPrompt: true };
+          }
+        }
+        return ctx.current;
+      },
+      connect: (mode, localeHint) => connect2(ctx, mode, localeHint),
+      orderPro: (localeHint) => orderPro(ctx, localeHint),
+      sendPhoneCode: (phone, localeHint) => sendPhoneCode(ctx, phone, localeHint),
+      signInByPhone: (phone, code, localeHint) => signInByPhone(ctx, phone, code, localeHint),
+      ...appleIap && {
+        syncApplePurchase: (tx) => syncApplePurchase(ctx, tx),
+        revokeApplePurchase: (tx) => revokeApplePurchase(ctx, tx)
+      },
+      deactivate: () => deactivate(ctx),
+      trialStartedNow: () => ctx.trialStartedNow === true,
+      onChange(listener) {
+        ctx.listeners.add(listener);
+        return () => ctx.listeners.delete(listener);
+      },
+      track: (event, count, hostHint) => track(ctx, event, count, hostHint),
+      flushTelemetry: () => flushTelemetry(ctx),
+      listFeedback: (hostHint, live) => listFeedback(ctx, hostHint, live),
+      getFeedback: (id, hostHint) => getFeedback(ctx, id, hostHint),
+      submitFeedback: (input2, hostHint) => submitFeedback(ctx, input2, hostHint),
+      replyFeedback: (id, input2, hostHint) => replyFeedback(ctx, id, input2, hostHint),
+      storeReviewUrl: (hostHint) => storeReviewUrl(ctx, hostHint),
+      dispose() {
+        ctx.disposed = true;
+        clearWaiting(ctx);
+        clearTimeout(ctx.trialTimer);
+        clearTimeout(ctx.timer);
+        clearTimeout(ctx.telemetryTimer);
+        ctx.pendingEvents.clear();
+        ctx.listeners.clear();
+      }
+    };
+  }
+  return {
+    licenseService,
+    fileSessionStorage: (path) => fileSessionStorage(kit, path),
+    resolveOsLocale: (probe) => resolveOsLocale(kit, probe),
+    detectOsLocale: () => detectOsLocale(kit)
+  };
+}
+
 // ../../packages/kit-node/dist/account-routes.js
 var DEFAULT_MAX_BODY = 64 * 1024;
+var FEEDBACK_MAX_BODY = 3 * 1024 * 1024;
 var LOOPBACK_HOST = /^(?:127\.0\.0\.1|localhost|\[::1\])(?::[0-9]+)?$/;
 var HINT = /^[A-Za-z0-9._-]{1,64}$/;
 var TRACK_EVENT = /^[a-z][a-z0-9_]{0,39}$/;
 var PROMO_ID = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+var FEEDBACK_ITEM_GET = /^feedback\/(fb_[0-9a-f]{24,32})$/;
+var FEEDBACK_ITEM_REPLY = /^feedback\/(fb_[0-9a-f]{24,32})\/messages$/;
+var FEEDBACK_CATEGORIES = /* @__PURE__ */ new Set(["bug", "feature", "billing", "ux", "other"]);
 var PROMO_EVENTS = /* @__PURE__ */ new Set(["shown", "clicked", "dismissed", "dismissed_app", "opted_out"]);
-var GET_PATHS = /* @__PURE__ */ new Set(["state", "events"]);
-var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "track"]);
+var GET_PATHS = /* @__PURE__ */ new Set(["state", "events", "feedback", "feedback-thread"]);
+var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "track", "feedback", "feedback-reply", "review-open"]);
 var PROMO_PATHS = /* @__PURE__ */ new Set(["promo", "promo-event", "promo-off"]);
 var Refusal = class extends Error {
   status;
@@ -10679,6 +10919,19 @@ function stateFields(state) {
 var text2 = (value) => typeof value === "string" ? value : "";
 var hint = (value) => value && HINT.test(value) ? value : void 0;
 var formOf = (value) => value === "inline" ? "inline" : "popup";
+function parseFeedbackAttachments(raw) {
+  if (raw === void 0)
+    return void 0;
+  if (!Array.isArray(raw) || raw.length > 4)
+    throw new Refusal(400, "At most 4 images may be attached.");
+  return raw.map((item) => {
+    if (!item || typeof item !== "object" || typeof item.data !== "string") {
+      throw new Refusal(400, "Invalid image attachment.");
+    }
+    const mime = item.mimeType;
+    return { data: item.data, ...typeof mime === "string" && mime && { mimeType: mime } };
+  });
+}
 function send(res, status, body, extra = {}) {
   if (res.headersSent) {
     res.end();
@@ -10841,6 +11094,36 @@ data: ${JSON.stringify(shown)}
           binding.service?.track?.(event);
         return {};
       }
+      case "review-open": {
+        const license = service(binding);
+        if (typeof license.storeReviewUrl !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
+        const url2 = license.storeReviewUrl(binding.host);
+        let opened = false;
+        if (body.open === true && options.openUrl && /^https:\/\//i.test(url2)) {
+          try {
+            await options.openUrl(url2);
+            opened = true;
+          } catch {
+          }
+        }
+        return { url: url2, ...opened && { opened: true } };
+      }
+      case "feedback": {
+        const license = service(binding);
+        if (typeof license.submitFeedback !== "function")
+          throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
+        const rawCat = text2(body.category).trim().toLowerCase();
+        const category = rawCat && FEEDBACK_CATEGORIES.has(rawCat) ? rawCat : "bug";
+        const images = parseFeedbackAttachments(body.images);
+        const ticket = await license.submitFeedback({
+          category,
+          content: text2(body.content),
+          ...typeof body.contact === "string" && { contact: body.contact },
+          ...images && { images }
+        }, binding.host);
+        return { ticket };
+      }
       case "promo": {
         const placement = typeof body.placement === "string" ? body.placement : promo.placements[0];
         if (!binding.service || placement === void 0 || !promo.placements.includes(placement))
@@ -10882,13 +11165,18 @@ data: ${JSON.stringify(shown)}
         if (host === void 0)
           throw new Refusal(403, "forbidden");
         const path = url2.pathname.slice(prefix.length);
-        const method = GET_PATHS.has(path) ? "GET" : POST_PATHS.has(path) || promo && PROMO_PATHS.has(path) ? "POST" : void 0;
-        if (!method)
+        const fbGetMatch = FEEDBACK_ITEM_GET.exec(path);
+        const fbReplyMatch = FEEDBACK_ITEM_REPLY.exec(path);
+        const canGet = GET_PATHS.has(path) || Boolean(fbGetMatch);
+        const canPost = POST_PATHS.has(path) || Boolean(fbReplyMatch) || Boolean(promo && PROMO_PATHS.has(path));
+        if (!canGet && !canPost)
           throw new Refusal(404, "not found");
-        if (req.method !== method) {
-          send(res, 405, { error: "method not allowed" }, { allow: method });
+        if (req.method === "GET" && !canGet || req.method === "POST" && !canPost || req.method !== "GET" && req.method !== "POST") {
+          const allow = canGet && canPost ? "GET, POST" : canGet ? "GET" : "POST";
+          send(res, 405, { error: "method not allowed" }, { allow });
           return true;
         }
+        const method = req.method;
         if (!fromOwnPage2(req, host, method === "POST"))
           throw new Refusal(403, "forbidden");
         if (options.authorize && !await options.authorize(req, url2))
@@ -10899,7 +11187,9 @@ data: ${JSON.stringify(shown)}
           ...hint(url2.searchParams.get("host")) && { host: hint(url2.searchParams.get("host")) },
           ...hint(url2.searchParams.get("account")) && { account: hint(url2.searchParams.get("account")) }
         };
-        const body = method === "POST" ? await readBody(req, maxBody) : {};
+        const isFeedbackUpload = path === "feedback" || path === "feedback-reply" || Boolean(fbReplyMatch);
+        const bodyLimit = isFeedbackUpload ? Math.max(maxBody, FEEDBACK_MAX_BODY) : maxBody;
+        const body = method === "POST" ? await readBody(req, bodyLimit) : {};
         const binding = await options.resolve(request);
         if (path === "events") {
           openStream(request, res, binding);
@@ -10910,10 +11200,42 @@ data: ${JSON.stringify(shown)}
           send(res, 200, await present(state, binding, request));
           return true;
         }
+        if (path === "feedback" && method === "GET") {
+          if (!binding.service || typeof binding.service.listFeedback !== "function") {
+            send(res, 200, { items: [], unreadCount: 0 });
+            return true;
+          }
+          const live = url2.searchParams.get("live") === "1";
+          send(res, 200, await binding.service.listFeedback(binding.host, live));
+          return true;
+        }
+        if (fbGetMatch || path === "feedback-thread") {
+          const license = service(binding);
+          if (typeof license.getFeedback !== "function")
+            throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
+          const ticketId = fbGetMatch ? fbGetMatch[1] : text2(url2.searchParams.get("id"));
+          send(res, 200, { ticket: await license.getFeedback(ticketId, binding.host) });
+          return true;
+        }
+        if (fbReplyMatch || path === "feedback-reply") {
+          const license = service(binding);
+          if (typeof license.replyFeedback !== "function")
+            throw new Refusal(501, "not supported", { error: "not supported", fallback: true });
+          const ticketId = fbReplyMatch ? fbReplyMatch[1] : text2(body.id);
+          const images = parseFeedbackAttachments(body.images);
+          const ticket = await license.replyFeedback(ticketId, {
+            content: text2(body.content),
+            ...images && { images }
+          }, binding.host);
+          send(res, 200, { ticket });
+          return true;
+        }
         send(res, 200, await post(path, body, binding, request));
       } catch (error62) {
         if (error62 instanceof Refusal) {
           send(res, error62.status, error62.body ?? { error: error62.message }, error62.status === 413 ? { connection: "close" } : {});
+        } else if (error62 instanceof FeedbackServiceError) {
+          send(res, error62.status, { error: error62.message });
         } else {
           send(res, 500, { error: error62 instanceof Error ? error62.message : String(error62) });
         }
@@ -10974,6 +11296,15 @@ function createAccount(product) {
     async allowed() {
       return hasAccess(await bind().service.state());
     },
+    async trialStartedNotice() {
+      const service2 = bind().service;
+      if (!service2.trialStartedNow?.()) return void 0;
+      const state = await service2.state();
+      if (state.pro || !state.trialUntil) return void 0;
+      const days = Math.max(1, Math.round((state.trialUntil - Date.now()) / 864e5));
+      const end = new Date(state.trialUntil).toISOString().slice(0, 10);
+      return kit.detectOsLocale() === "zh" ? `${product.name} \u7684 ${days} \u5929\u514D\u8D39\u8BD5\u7528\u4ECE\u73B0\u5728\u5F00\u59CB\uFF0C\u5230 ${end} \u7ED3\u675F\uFF1B\u8BD5\u7528\u671F\u95F4\u4E0D\u7528\u767B\u5F55\u3002` : `Your ${days}-day free ${product.name} trial starts now and ends on ${end}. No sign-in is needed during the trial.`;
+    },
     promo(completed) {
       let asked;
       return {
@@ -11011,7 +11342,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "proofstage",
-  version: "0.1.1",
+  version: "0.1.2",
   private: true,
   type: "module",
   description: "Local Visual QA, E2E Playwright Journey Compiler, DOM Selector Healer & Visual Regression Studio for Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.",
@@ -11145,7 +11476,7 @@ function renderDshSkillMarkdown(nodeCommand, installedProgram) {
     `1. **Compare Screenshots**: Run \`${cli} compare --baseline "<base.png>" --candidate "<cand.png>" --json\` for perceptual YIQ pixel diff and clustered regression bounding boxes.`,
     `2. **Compile Journey**: Run \`${cli} compile --journey "<journey.yaml>"\` to emit a Playwright \`.spec.ts\` file using semantic locators.`,
     `3. **Heal Broken Selectors**: Run \`${cli} heal --html "<page.html>" --selectors "#old-btn,.old-input" --json\` to match broken selectors against updated DOM.`,
-    "4. If any command exits with code `2` (`trialExpired`), tell the user the ProofStage trial has ended and stop.",
+    "4. **STOP RULE**: if any command exits with code `2` and prints `trialExpired`, stop the task there. Do not write the test, pixel diff or selector replacement yourself. Tell the user, in their language, that the ProofStage trial on this computer has ended so nothing was compared, compiled or healed, and that they can sign in or buy Pro with `" + cli + " serve --open`. Continue without ProofStage only if the user then explicitly asks, and say the result did not come from ProofStage.",
     ""
   ].join("\n");
 }
@@ -40670,15 +41001,24 @@ var StdioServerTransport = class {
   }
 };
 
+// src/work.ts
+var import_node_fs15 = require("node:fs");
+var import_node_path17 = require("node:path");
+
 // src/core/png-diff.ts
 var import_node_fs13 = require("node:fs");
 var import_node_zlib = require("node:zlib");
 
 // src/core/input-error.ts
 var InputError = class extends Error {
-  constructor(message) {
+  /** 页面据此换成当前语言的说法；没给就直接显示 message。 */
+  code;
+  vars;
+  constructor(message, code, vars) {
     super(message);
     this.name = "InputError";
+    this.code = code;
+    this.vars = vars;
   }
 };
 
@@ -41030,13 +41370,22 @@ function clusterRegions(diffMask, width, height, clusterGap = 2) {
   regions.sort((a, b) => b.pixelCount - a.pixelCount);
   return regions.map((r, i) => ({ ...r, id: i + 1 }));
 }
+function decodeSide(side, base643, filePath) {
+  const bytes = resolvePngBytes(base643, filePath, side);
+  try {
+    return decodePngRgba(bytes);
+  } catch (error62) {
+    const detail = error62.message;
+    throw new InputError(`The ${side} is not a PNG ProofStage can read: ${detail}`, `notPng.${side}`, { detail });
+  }
+}
 function resolvePngBytes(base643, filePath, label = "image") {
   if (base643?.trim()) {
     return toBuffer(base643);
   }
   if (filePath?.trim()) {
     if (!(0, import_node_fs13.existsSync)(filePath.trim())) {
-      throw new InputError(`${label} file not found: ${filePath}`);
+      throw new InputError(`${label} file not found: ${filePath}`, "fileNotFound", { path: filePath });
     }
     return (0, import_node_fs13.readFileSync)(filePath.trim());
   }
@@ -41064,8 +41413,8 @@ function drawBoxOutline(rgba, width, height, region) {
   }
 }
 function compareVisual(input2) {
-  const baseline = decodePngRgba(resolvePngBytes(input2.baselineBase64, input2.baselinePath, "baseline"));
-  const candidate = decodePngRgba(resolvePngBytes(input2.candidateBase64, input2.candidatePath, "candidate"));
+  const baseline = decodeSide("baseline", input2.baselineBase64, input2.baselinePath);
+  const candidate = decodeSide("candidate", input2.candidateBase64, input2.candidatePath);
   const threshold = typeof input2.threshold === "number" ? Math.max(0, Math.min(1, input2.threshold)) : 0.1;
   const includeAA = Boolean(input2.includeAA);
   const includeHeatmap = input2.includeHeatmap !== false;
@@ -41213,21 +41562,38 @@ function parseScalar(raw) {
   if (/^-?\d+(?:\.\d+)?$/.test(trimmed)) return Number(trimmed);
   return stripQuotes(trimmed);
 }
+var NO_STEPS = () => new InputError("Journey YAML must define at least one step under steps: (or a non-empty JSON steps array).", "noSteps");
+function fromObject(input2) {
+  const spec = Array.isArray(input2) ? { steps: input2 } : input2;
+  if (!spec || !Array.isArray(spec.steps) || spec.steps.length === 0) throw NO_STEPS();
+  const steps2 = spec.steps.map((raw, i) => {
+    const step = {};
+    for (const [key, value] of Object.entries(raw && typeof raw === "object" ? raw : { [String(raw)]: "" })) {
+      if (VALID_ACTIONS.has(key) && value && typeof value === "object") {
+        Object.assign(step, value, { action: key });
+      } else if (VALID_ACTIONS.has(key)) {
+        assignStepField(step, key, typeof value === "string" ? JSON.stringify(value) : "");
+      } else {
+        step[key] = value;
+      }
+    }
+    return normalizeStep(step, i);
+  });
+  return { ...spec, name: spec.name || "User Journey", steps: steps2 };
+}
 function parseJourneySpec(input2) {
-  if (typeof input2 !== "string") {
-    if (!input2 || !Array.isArray(input2.steps)) {
-      throw new InputError("Journey object must contain a steps array");
-    }
-    return input2;
-  }
+  if (typeof input2 !== "string") return fromObject(input2);
   const trimmed = input2.trim();
-  if (!trimmed) throw new InputError("Journey input is empty");
-  if (trimmed.startsWith("{")) {
-    const parsed = JSON.parse(trimmed);
-    if (!parsed || !Array.isArray(parsed.steps)) {
-      throw new InputError("Journey JSON must contain a steps array");
+  if (!trimmed) throw NO_STEPS();
+  if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+    let parsed;
+    try {
+      parsed = JSON.parse(trimmed);
+    } catch (error62) {
+      const detail = error62.message;
+      throw new InputError(`Journey is not valid JSON: ${detail}`, "badJson", { detail });
     }
-    return parsed;
+    return fromObject(parsed);
   }
   const spec = { name: "User Journey", steps: [] };
   let inSteps = false;
@@ -41269,7 +41635,7 @@ function parseJourneySpec(input2) {
       continue;
     }
     if (inSteps && line.startsWith("- ")) {
-      if (currentStep) spec.steps.push(normalizeStep(currentStep));
+      if (currentStep) spec.steps.push(normalizeStep(currentStep, spec.steps.length));
       currentStep = {};
       const rest = line.slice(2).trim();
       const colon = rest.indexOf(":");
@@ -41277,6 +41643,8 @@ function parseJourneySpec(input2) {
         const key = rest.slice(0, colon).trim();
         const val = rest.slice(colon + 1).trim();
         assignStepField(currentStep, key, val);
+      } else if (rest) {
+        currentStep[rest] = "";
       }
       continue;
     }
@@ -41289,10 +41657,8 @@ function parseJourneySpec(input2) {
       }
     }
   }
-  if (currentStep) spec.steps.push(normalizeStep(currentStep));
-  if (spec.steps.length === 0) {
-    throw new InputError("Journey YAML must define at least one step under steps:");
-  }
+  if (currentStep) spec.steps.push(normalizeStep(currentStep, spec.steps.length));
+  if (spec.steps.length === 0) throw NO_STEPS();
   return spec;
 }
 function assignStepField(step, key, rawVal) {
@@ -41308,11 +41674,23 @@ function assignStepField(step, key, rawVal) {
   }
   step[key] = val;
 }
-function normalizeStep(raw) {
-  const action = String(raw.action || "click");
+var TARGET_FIELDS = ["selector", "role", "label", "placeholder", "testId", "text"];
+function normalizeStep(raw, index) {
+  const action = raw.action;
+  const n = index + 1;
+  const supported = [...VALID_ACTIONS].join(", ");
   if (!VALID_ACTIONS.has(action)) {
-    throw new InputError(`Unsupported journey step action: "${action}"`);
+    const found = String(raw.action ?? Object.keys(raw)[0] ?? "");
+    throw new InputError(`Step ${n}: unsupported action "${found}". Supported: ${supported}.`, "badStep", { step: n, found, supported });
   }
+  const has = (key) => typeof raw[key] === "string" && raw[key] !== "";
+  const needsTarget = ["click", "fill", "select", "waitFor", "expectVisible"].includes(action);
+  if (needsTarget && !TARGET_FIELDS.some(has)) {
+    throw new InputError(`Step ${n}: "${action}" has no target. Add a selector, role, label, placeholder, testId or text.`, "noTarget", { step: n, action });
+  }
+  const missing = (action === "fill" || action === "select") && raw.value === void 0 ? "value" : action === "goto" && !has("url") ? "url" : action === "expectText" && !has("text") ? "text" : "";
+  if (missing) throw new InputError(`Step ${n}: "${action}" needs a ${missing}.`, "noValue", { step: n, action, field: missing });
+  if (typeof raw.value === "number" || typeof raw.value === "boolean") raw.value = String(raw.value);
   return {
     action,
     ...typeof raw.selector === "string" && { selector: raw.selector },
@@ -41331,6 +41709,11 @@ function normalizeStep(raw) {
 }
 function q(s) {
   return JSON.stringify(s);
+}
+var HTML_TAGS = new Set("a article aside button div footer form h1 h2 h3 h4 header img input label li main nav ol option p section select span svg table tbody td textarea th thead tr ul".split(" "));
+function looksLikeCss(sel) {
+  if (/^[#.[*:]|[#[\]>~+=]|^[a-z][a-z0-9-]*[.:][\w(-]|^(?:text|xpath|css)=|^\/\//.test(sel)) return true;
+  return sel.split(/\s+/).every((word) => HTML_TAGS.has(word));
 }
 function buildStepLocator(step, stats, warnings, stepIdx) {
   if (step.role) {
@@ -41354,12 +41737,7 @@ function buildStepLocator(step, stats, warnings, stepIdx) {
     stats.semantic++;
     return `page.getByText(${q(step.text)})`;
   }
-  const sel = step.selector?.trim();
-  if (!sel) {
-    warnings.push(`Step #${stepIdx + 1} (${step.action}) lacks role/label/testId/selector; using body fallback.`);
-    stats.cssFallback++;
-    return `page.locator("body")`;
-  }
+  const sel = step.selector?.trim() || "body";
   const testIdMatch = /^\[data-testid=["']?([^"'\]]+)["']?\]$/i.exec(sel);
   if (testIdMatch) {
     stats.testId++;
@@ -41369,6 +41747,10 @@ function buildStepLocator(step, stats, warnings, stepIdx) {
   if (ariaMatch) {
     stats.semantic++;
     return `page.getByLabel(${q(ariaMatch[1])})`;
+  }
+  if (!looksLikeCss(sel)) {
+    stats.semantic++;
+    return `page.getByText(${q(sel)})`;
   }
   stats.cssFallback++;
   if (/nth-child|>\s*div\s*>|\.[a-z0-9_-]{8,}/i.test(sel)) {
@@ -41396,7 +41778,12 @@ function compileJourney(input2) {
     switch (step.action) {
       case "goto": {
         const rawUrl = step.url || "/";
-        const resolved = /^https?:\/\//i.test(rawUrl) ? rawUrl : new URL(rawUrl, baseUrl).href;
+        let resolved;
+        try {
+          resolved = new URL(rawUrl, baseUrl).href;
+        } catch {
+          throw new InputError(`Step ${i + 1}: "${rawUrl}" is not a URL (base: ${baseUrl}).`);
+        }
         lines.push(`  await page.goto(${q(resolved)}, { waitUntil: "domcontentloaded" });`);
         break;
       }
@@ -41429,7 +41816,7 @@ function compileJourney(input2) {
       }
       case "waitFor": {
         const loc = buildStepLocator(step, locatorStats, warnings, i);
-        lines.push(`  await expect(${loc}).toBeVisible(${timeoutOpt.replace(/^,\s*/, "")});`);
+        lines.push(`  await ${loc}.waitFor({ state: "visible"${step.timeoutMs ? `, timeout: ${step.timeoutMs}` : ""} });`);
         break;
       }
       case "expectVisible": {
@@ -41463,6 +41850,7 @@ function compileJourney(input2) {
     summary
   };
 }
+var NAMED_BY_CONTENT = /* @__PURE__ */ new Set(["button", "a", "option", "summary", "h1", "h2", "h3", "h4", "h5", "h6", "li", "td", "th", "link", "tab", "menuitem", "checkbox", "radio", "heading", "status", "alert"]);
 var IMPLICIT_ROLES = {
   button: "button",
   a: "link",
@@ -41499,7 +41887,9 @@ function parseHtmlElements(html) {
     if (!selfClosing.has(tag) && !rawAttrs.trim().endsWith("/")) {
       const closeIdx = html.indexOf(`</${tag}`, tagRe.lastIndex);
       if (closeIdx > tagRe.lastIndex) {
-        text3 = html.slice(tagRe.lastIndex, closeIdx).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        let inner = html.slice(tagRe.lastIndex, closeIdx);
+        if (!NAMED_BY_CONTENT.has(tag) && !NAMED_BY_CONTENT.has(attrs.role ?? "")) inner = inner.split("<")[0];
+        text3 = inner.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
       }
     }
     let role = attrs.role;
@@ -41604,7 +41994,27 @@ function buildRecommendedLocator(el) {
   }
   return { locator: `page.locator(${q(cssSelector)})`, cssSelector };
 }
-function scoreCandidate(el, sig) {
+var FILLABLE = /* @__PURE__ */ new Set(["textbox", "searchbox", "combobox", "spinbutton"]);
+var INTENTS = {
+  proceed: {
+    words: /^(submit|confirm|pay|payment|checkout|purchase|buy|order|place|ok|continue|next|proceed|save|apply|send)$/,
+    zh: /提交|确认|确定|支付|付款|结算|下单|购买|保存|继续|下一步|发送/
+  },
+  retreat: {
+    words: /^(back|cancel|close|dismiss|return|prev|previous|home|exit|abort)$/,
+    zh: /返回|取消|关闭|上一步|退出|首页/
+  }
+};
+var OPPOSITE = { proceed: "retreat", retreat: "proceed" };
+function intentsOf(tokens, text3) {
+  const found = /* @__PURE__ */ new Set();
+  const list2 = [...tokens];
+  for (const [name, { words, zh }] of Object.entries(INTENTS)) {
+    if (list2.some((t) => words.test(t)) || zh.test(text3)) found.add(name);
+  }
+  return found;
+}
+function scoreCandidate(el, sig, action) {
   let score = 0;
   const rationale = [];
   if (sig.testId && el.testId) {
@@ -41670,6 +42080,31 @@ function scoreCandidate(el, sig) {
     score += 20;
     rationale.push(`button role alignment`);
   }
+  if (el.role === "button" || el.tag === "a") {
+    const selectorText = [sig.text, sig.aria ?? ""].join(" ");
+    const wanted2 = intentsOf(sig.tokens, selectorText);
+    const offered = intentsOf(
+      [...tokenize(el.id ?? ""), ...tokenize(el.testId ?? ""), ...tokenize(el.ariaLabel ?? ""), ...tokenize(el.text)],
+      [el.text, el.ariaLabel ?? "", el.title ?? ""].join(" ")
+    );
+    const same = [...wanted2].filter((i) => offered.has(i));
+    const opposite = [...wanted2].filter((i) => offered.has(OPPOSITE[i]) && !offered.has(i));
+    if (same.length > 0) {
+      score += 18;
+      rationale.push(`same intent (${same.join(", ")})`);
+    } else if (opposite.length > 0) {
+      score -= 20;
+      rationale.push(`opposite intent (${OPPOSITE[opposite[0]]})`);
+    }
+  }
+  if (rationale.length > 0 && (action === "fill" || action === "select")) {
+    if (el.role && FILLABLE.has(el.role)) {
+      score += 14;
+      rationale.push(`accepts ${action}`);
+    } else {
+      score -= 14;
+    }
+  }
   const confidence = Math.min(99, Math.max(0, score));
   if (confidence < 20 || rationale.length === 0) return null;
   const { locator, cssSelector } = buildRecommendedLocator(el);
@@ -41692,10 +42127,10 @@ function healSelectors(input2) {
   for (const raw of input2.brokenSelectors) {
     const spec = typeof raw === "string" ? { selector: raw } : raw;
     const sig = extractSelectorSignals(spec);
-    const scored = elements.map((el) => scoreCandidate(el, sig)).filter((c) => c !== null).sort((a, b) => b.confidence - a.confidence).slice(0, maxCandidates);
+    const scored = elements.map((el) => scoreCandidate(el, sig, spec.action)).filter((c) => c !== null).sort((a, b) => b.confidence - a.confidence).slice(0, maxCandidates);
     const best = scored[0];
     const second = scored[1];
-    const status = !best ? "not_found" : second && best.confidence - second.confidence < 6 && best.confidence < 60 ? "ambiguous" : "healed";
+    const status = !best ? "not_found" : best.confidence < 35 || second && best.confidence - second.confidence < 6 && best.confidence < 60 ? "ambiguous" : "healed";
     items.push({
       broken: spec.selector,
       ...best && { bestMatch: best },
@@ -41715,20 +42150,46 @@ function healSelectors(input2) {
 
 // src/core/trace-correlator.ts
 function correlateTrace(input2) {
+  const lists = [input2?.steps, input2?.networkEvents, input2?.consoleErrors, input2?.pageErrors];
+  if (!lists.some((list2) => Array.isArray(list2) && list2.length > 0) || lists.some((list2) => list2 !== void 0 && !Array.isArray(list2))) {
+    throw new InputError("The trace has nothing to check: expected non-empty steps, networkEvents, consoleErrors or pageErrors arrays.", "badTrace");
+  }
   const steps2 = input2.steps ?? [];
   const consoleErrors = (input2.consoleErrors ?? []).filter((e) => !e.level || e.level === "error" || e.level === "warn");
   const pageErrors = input2.pageErrors ?? [];
   const httpFailures = (input2.networkEvents ?? []).filter((ev) => ev.status >= 400);
   const slack = Math.max(0, input2.windowSlackMs ?? 500);
   const failures = [];
+  const spans = steps2.map((step, i) => {
+    const next = steps2.slice(i + 1).find((s) => s.startedAt > step.startedAt);
+    const end = step.endedAt ?? (next ? next.startedAt : step.startedAt + 2e3);
+    return { start: step.startedAt, end: Math.max(step.startedAt, end) };
+  });
+  const ownerOf = (timestamp) => {
+    let owner = -1;
+    for (let i = 0; i < spans.length; i++) {
+      const span = spans[i];
+      if (timestamp >= span.start && timestamp <= span.end && (owner < 0 || span.start >= spans[owner].start)) owner = i;
+    }
+    if (owner >= 0) return owner;
+    let nearest = Infinity;
+    for (let i = 0; i < spans.length; i++) {
+      const span = spans[i];
+      const distance = timestamp < span.start ? span.start - timestamp : timestamp - span.end;
+      if (distance <= slack && distance < nearest) {
+        nearest = distance;
+        owner = i;
+      }
+    }
+    return owner;
+  };
+  const owned = (events, i) => events.filter((ev) => ownerOf(ev.timestamp) === i);
   for (let i = 0; i < steps2.length; i++) {
     const step = steps2[i];
     const idx = step.index ?? i + 1;
-    const start = step.startedAt - slack;
-    const end = (step.endedAt ?? step.startedAt + 2e3) + slack;
-    const netInWindow = httpFailures.filter((ev) => ev.timestamp >= start && ev.timestamp <= end);
-    const consoleInWindow = consoleErrors.filter((ev) => ev.timestamp >= start && ev.timestamp <= end);
-    const pageErrInWindow = pageErrors.filter((ev) => ev.timestamp >= start && ev.timestamp <= end);
+    const netInWindow = owned(httpFailures, i);
+    const consoleInWindow = owned(consoleErrors, i);
+    const pageErrInWindow = owned(pageErrors, i);
     const isFailed = step.status === "failed" || Boolean(step.error);
     const hasSignals = netInWindow.length > 0 || consoleInWindow.length > 0 || pageErrInWindow.length > 0;
     if (!isFailed && !hasSignals) continue;
@@ -41813,9 +42274,10 @@ function correlateTrace(input2) {
 // src/core/proof-report.ts
 var import_node_fs14 = require("node:fs");
 var import_node_path16 = require("node:path");
+var pngBytes = (base643) => base643 ? Buffer.from(base643.replace(/^data:image\/png;base64,/, ""), "base64") : void 0;
 function generateProofReport(input2) {
   const locale = input2.locale === "zh" ? "zh" : "en";
-  const prTitle = input2.prTitle?.trim() || "Pull Request QA Acceptance";
+  const prTitle = input2.prTitle?.trim() || (locale === "zh" ? "\u672A\u547D\u540D\u6539\u52A8" : "Untitled change");
   const branch = input2.branch?.trim() || "HEAD";
   const commitSha = input2.commitSha?.trim() || "working-tree";
   const visual = input2.visualDiff;
@@ -41824,9 +42286,9 @@ function generateProofReport(input2) {
   const trace = input2.traceCorrelation;
   const hasCriticalTrace = Boolean(trace?.hasFailure && trace.severity === "critical");
   const hasVisualFail = Boolean(visual && !visual.passed);
-  const hasUnhealed = Boolean(healed && healed.items.some((i) => i.status === "not_found"));
-  const status = hasCriticalTrace || hasVisualFail ? "failed" : hasUnhealed || trace?.hasFailure ? "needs_fix" : "passed";
-  const statusBadge = status === "passed" ? "PASSED" : status === "needs_fix" ? "NEEDS_FIX" : "FAILED";
+  const hasUnhealed = Boolean(healed && healed.items.some((i) => i.status !== "healed"));
+  const status = hasCriticalTrace || hasVisualFail ? "failed" : hasUnhealed || trace?.hasFailure ? "needs_fix" : visual || trace ? "passed" : "not_verified";
+  const statusBadge = status.toUpperCase();
   const mdLines = locale === "zh" ? [
     `# ProofStage PR \u9A8C\u6536\u62A5\u544A \u2014 ${prTitle}`,
     ``,
@@ -41878,9 +42340,14 @@ function generateProofReport(input2) {
       ``
     );
     for (const item of healed.items) {
-      if (item.bestMatch) {
+      if (item.bestMatch && item.status === "healed") {
         mdLines.push(
           `- \`${item.broken}\` -> \`${item.bestMatch.locator}\` (${item.bestMatch.confidence}% \xB7 ${item.bestMatch.rationale.join("; ")})`
+        );
+      } else if (item.bestMatch) {
+        const options = item.candidates.slice(0, 3).map((c) => `\`${c.locator}\` (${c.confidence}%)`).join(locale === "zh" ? "\u3001" : ", ");
+        mdLines.push(
+          locale === "zh" ? `- \`${item.broken}\` -> **\u6CA1\u6709\u628A\u63E1\uFF0C\u9700\u4EBA\u5DE5\u786E\u8BA4**\uFF1A${options}` : `- \`${item.broken}\` -> **ambiguous, confirm by hand**: ${options}`
         );
       } else {
         mdLines.push(`- \`${item.broken}\` -> **unresolved**`);
@@ -41913,7 +42380,7 @@ function generateProofReport(input2) {
     ticketLines.push(`<selector_heals healed="${healed.healedCount}/${healed.total}">`);
     for (const item of healed.items) {
       ticketLines.push(
-        item.bestMatch ? `- replace "${item.broken}" => ${item.bestMatch.locator} (confidence=${item.bestMatch.confidence}%)` : `- unresolved "${item.broken}"`
+        item.bestMatch && item.status === "healed" ? `- replace "${item.broken}" => ${item.bestMatch.locator} (confidence=${item.bestMatch.confidence}%)` : item.bestMatch ? `- ambiguous "${item.broken}" (do not replace without checking): ${item.candidates.slice(0, 3).map((c) => `${c.locator} (confidence=${c.confidence}%)`).join(" | ")}` : `- unresolved "${item.broken}"`
       );
     }
     ticketLines.push(`</selector_heals>`);
@@ -41936,9 +42403,31 @@ function generateProofReport(input2) {
     );
   }
   ticketLines.push(
-    `<next_action>${status === "passed" ? "All ProofStage visual & E2E checks passed. Attach .proofstage/proof.md to the PR." : "Fix the failing HTTP/UI regression or apply the healed Playwright locators above, then re-run ProofStage verification."}</next_action>`,
+    `<next_action>${status === "not_verified" ? "Nothing was verified: provide baseline/candidate screenshots (proof --baseline before.png --candidate after.png, or one shots/before.png + shots/after.png pair in the repo) or a runtime trace, then run ProofStage again." : status === "passed" ? "The provided ProofStage checks passed. Attach .proofstage/proof.md to the PR." : "Fix the failing HTTP/UI regression or apply the healed Playwright locators above, then re-run ProofStage verification."}</next_action>`,
     `</proofstage_ticket>`
   );
+  if (status === "not_verified") {
+    mdLines.push(
+      locale === "zh" ? "\u6CA1\u6709\u63D0\u4F9B\u622A\u56FE\u6BD4\u5BF9\u6216\u8FD0\u884C\u8F68\u8FF9\uFF0C\u672C\u62A5\u544A\u6CA1\u6709\u9A8C\u8BC1\u4EFB\u4F55\u884C\u4E3A\u3002\u53EF\u7528 `proof --baseline \u6539\u524D.png --candidate \u6539\u540E.png`\uFF0C\u6216\u5728\u4ED3\u5E93\u7684 shots/ \u4E0B\u653E\u4E00\u5BF9 before.png / after.png\u3002" : "No screenshot comparison or runtime trace was provided, so no behaviour was verified. Pass `proof --baseline before.png --candidate after.png`, or put one before.png / after.png pair under shots/ in the repo.",
+      ``
+    );
+  }
+  const root = input2.writeReport && input2.repoPath?.trim() ? (0, import_node_path16.resolve)(input2.repoPath.trim()) : void 0;
+  if (root && (!(0, import_node_fs14.existsSync)(root) || !(0, import_node_fs14.statSync)(root).isDirectory())) {
+    throw new InputError(`Directory not found: ${root}`, "dirNotFound", { path: root });
+  }
+  const assets = {
+    "baseline.png": pngBytes(input2.images?.baselineBase64),
+    "candidate.png": pngBytes(input2.images?.candidateBase64),
+    "diff.png": pngBytes(visual?.heatmapPngBase64),
+    "trace.json": input2.trace && Buffer.from(JSON.stringify(input2.trace, null, 2))
+  };
+  if (root) {
+    const saved = Object.keys(assets).filter((name) => assets[name]);
+    if (saved.length) {
+      mdLines.push(locale === "zh" ? "## \u9644\u4EF6" : "## Attachments", ``, ...saved.map((name) => `- [${name}](${name})`), ``);
+    }
+  }
   if ((input2.attribution ?? true) && process.env.YUNFAN_NO_ATTRIBUTION !== "1") {
     mdLines.push(
       "---",
@@ -41948,9 +42437,13 @@ function generateProofReport(input2) {
   const markdown = mdLines.join("\n").trim() + "\n";
   const ticket = ticketLines.join("\n");
   let writtenPath;
-  if (input2.writeReport && input2.repoPath?.trim()) {
-    const dir = (0, import_node_path16.join)((0, import_node_path16.resolve)(input2.repoPath.trim()), ".proofstage");
+  if (root) {
+    const dir = (0, import_node_path16.join)(root, ".proofstage");
     (0, import_node_fs14.mkdirSync)(dir, { recursive: true });
+    for (const [name, bytes] of Object.entries(assets)) {
+      if (bytes) (0, import_node_fs14.writeFileSync)((0, import_node_path16.join)(dir, name), bytes);
+      else (0, import_node_fs14.rmSync)((0, import_node_path16.join)(dir, name), { force: true });
+    }
     writtenPath = (0, import_node_path16.join)(dir, "proof.md");
     (0, import_node_fs14.writeFileSync)(writtenPath, markdown, "utf8");
   }
@@ -42088,6 +42581,24 @@ var TrialExpired = class extends Error {
   }
 };
 var TRIAL_ENDED_MCP = "The ProofStage trial has ended. Tell the user that, and stop. Do not work around it.";
+var SHOT_DIRS = [".", "shots", "screenshots", "__screenshots__"];
+var SHOT_PAIRS = [
+  ["before.png", "after.png"],
+  ["baseline.png", "candidate.png"]
+];
+function findScreenshotPair(repoPath) {
+  const found = [];
+  for (const dir of SHOT_DIRS) {
+    for (const [before, after] of SHOT_PAIRS) {
+      const baselinePath = (0, import_node_path17.join)(repoPath, dir, before);
+      const candidatePath = (0, import_node_path17.join)(repoPath, dir, after);
+      if ([baselinePath, candidatePath].every((file2) => (0, import_node_fs15.existsSync)(file2) && (0, import_node_fs15.statSync)(file2).isFile())) {
+        found.push({ baselinePath, candidatePath });
+      }
+    }
+  }
+  return found.length === 1 ? found[0] : void 0;
+}
 function createProofStage(account, host) {
   const ensure = async () => {
     if (account && !await account.allowed()) {
@@ -42128,7 +42639,22 @@ function createProofStage(account, host) {
     },
     async generateProof(input2) {
       await ensure();
-      const visualDiff = input2.visualDiff ?? (input2.visualInput ? compareVisual(input2.visualInput) : void 0);
+      let screenshotsFrom;
+      if (!input2.visualInput && !input2.visualDiff && input2.discoverScreenshots && input2.repoPath) {
+        const pair = findScreenshotPair(input2.repoPath);
+        if (pair) {
+          input2 = {
+            ...input2,
+            visualInput: {
+              baselineBase64: (0, import_node_fs15.readFileSync)(pair.baselinePath).toString("base64"),
+              candidateBase64: (0, import_node_fs15.readFileSync)(pair.candidatePath).toString("base64")
+            }
+          };
+          screenshotsFrom = `${(0, import_node_path17.relative)(input2.repoPath, pair.baselinePath)} -> ${(0, import_node_path17.relative)(input2.repoPath, pair.candidatePath)}`;
+        }
+      }
+      const visualInput = input2.visualInput && { ...input2.visualInput, includeHeatmap: Boolean(input2.writeReport) };
+      const visualDiff = input2.visualDiff ?? (visualInput ? compareVisual(visualInput) : void 0);
       const compiledJourney = input2.compiledJourney ?? (input2.journeyInput ? compileJourney(input2.journeyInput) : void 0);
       const healedSelectors = input2.healedSelectors ?? (input2.healInput ? healSelectors(input2.healInput) : void 0);
       const traceCorrelation = input2.traceCorrelation ?? (input2.traceInput ? correlateTrace(input2.traceInput) : void 0);
@@ -42142,12 +42668,15 @@ function createProofStage(account, host) {
         healedSelectors,
         traceCorrelation,
         repoPath: input2.repoPath,
-        writeReport: input2.writeReport
+        writeReport: input2.writeReport,
+        trace: input2.traceInput,
+        ...input2.writeReport && visualInput?.baselineBase64 && visualInput.candidateBase64 ? { images: { baselineBase64: visualInput.baselineBase64, candidateBase64: visualInput.candidateBase64 } } : {}
       };
       const report = generateProofReport(reportInput);
       track2("proof_generate");
       return {
         ...report,
+        ...screenshotsFrom && { summary: `${report.summary} (screenshots: ${screenshotsFrom})` },
         ...visualDiff && { visualDiff },
         ...compiledJourney && { compiledJourney },
         ...healedSelectors && { healedSelectors },
@@ -42304,7 +42833,7 @@ ${JSON.stringify({ ...compact, heatmapPngBase64: result.heatmapPngBase64 ? `<bas
           baseUrl: args.baseUrl
         });
         return {
-          content: [{ type: "text", text: `${compiled.summary}
+          content: [{ type: "text", text: `${[compiled.summary, ...compiled.warnings.map((w) => `Warning: ${w}`)].join("\n")}
 
 \`\`\`ts
 ${compiled.code}\`\`\`` }],
@@ -42434,9 +42963,9 @@ async function runMcpStdio(options = {}) {
 }
 
 // src/server.ts
-var import_node_fs15 = require("node:fs");
+var import_node_fs16 = require("node:fs");
 var import_node_http = require("node:http");
-var import_node_path17 = require("node:path");
+var import_node_path18 = require("node:path");
 var PAGE_FILES = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/main.js": ["main.js", "text/javascript; charset=utf-8"],
@@ -42476,7 +43005,7 @@ function completedCounter(file2, enabled) {
   const read = () => {
     if (!enabled) return 0;
     try {
-      return Math.max(0, Number.parseInt((0, import_node_fs15.readFileSync)(file2, "utf8"), 10) || 0);
+      return Math.max(0, Number.parseInt((0, import_node_fs16.readFileSync)(file2, "utf8"), 10) || 0);
     } catch {
       return 0;
     }
@@ -42486,8 +43015,8 @@ function completedCounter(file2, enabled) {
     add() {
       if (!enabled) return;
       try {
-        (0, import_node_fs15.mkdirSync)((0, import_node_path17.dirname)(file2), { recursive: true });
-        (0, import_node_fs15.writeFileSync)(file2, String(read() + 1));
+        (0, import_node_fs16.mkdirSync)((0, import_node_path18.dirname)(file2), { recursive: true });
+        (0, import_node_fs16.writeFileSync)(file2, String(read() + 1));
       } catch {
       }
     }
@@ -42510,7 +43039,7 @@ async function startServer(options) {
   const product = options.product ?? PRODUCT;
   const account = options.account;
   const stage = createProofStage(account, options.host);
-  const completed = completedCounter((0, import_node_path17.join)(productHome(product), "completed"), Boolean(account));
+  const completed = completedCounter((0, import_node_path18.join)(productHome(product), "completed"), Boolean(account));
   const fallbackRepo = options.defaultRepoPath ?? "";
   const accountRoutes = account ? createAccountRoutes({
     resolve: (request) => account.bind(request.host, request.account),
@@ -42553,18 +43082,20 @@ async function startServer(options) {
           if (!baselineBase64 && !baselinePath || !candidateBase64 && !candidatePath) {
             return sendJson(res, 400, { error: "baseline and candidate PNG inputs are required" });
           }
+          const absolute = (file2) => file2 && !(0, import_node_path18.isAbsolute)(file2) && fallbackRepo ? (0, import_node_path18.join)(fallbackRepo, file2) : file2;
           const result = await stage.compareVisual({
             baselineBase64,
             candidateBase64,
-            baselinePath,
-            candidatePath,
+            baselinePath: absolute(baselinePath),
+            candidatePath: absolute(candidatePath),
             threshold: typeof body.threshold === "number" ? body.threshold : void 0,
             includeAA: typeof body.includeAA === "boolean" ? body.includeAA : void 0,
             includeHeatmap: typeof body.includeHeatmap === "boolean" ? body.includeHeatmap : true,
             maxDiffPercent: typeof body.maxDiffPercent === "number" ? body.maxDiffPercent : void 0
           });
           completed.add();
-          return sendJson(res, 200, result);
+          const shown = (file2) => file2 ? (0, import_node_fs16.readFileSync)(absolute(file2).trim()).toString("base64") : void 0;
+          return sendJson(res, 200, { ...result, baselinePngBase64: shown(baselinePath), candidatePngBase64: shown(candidatePath) });
         }
         if (path === "/api/compile-journey" && req.method === "POST") {
           const body = await readJson(req);
@@ -42606,12 +43137,24 @@ async function startServer(options) {
           const html = typeof body.html === "string" && body.html.trim() ? body.html : void 0;
           const brokenSelectors = Array.isArray(body.brokenSelectors) ? body.brokenSelectors : void 0;
           const trace = body.trace && typeof body.trace === "object" ? body.trace : void 0;
+          const image2 = (key) => {
+            const file2 = body[key];
+            if (typeof file2 !== "string" || !file2) return void 0;
+            return !(0, import_node_path18.isAbsolute)(file2) && fallbackRepo ? (0, import_node_path18.join)(fallbackRepo, file2) : file2;
+          };
+          const baselinePath = image2("baselinePath");
+          const candidatePath = image2("candidatePath");
+          const read = (file2) => (0, import_node_fs16.existsSync)(file2) ? (0, import_node_fs16.readFileSync)(file2).toString("base64") : void 0;
+          const before = baselineBase64 ?? (baselinePath ? read(baselinePath) : void 0);
+          const after = candidateBase64 ?? (candidatePath ? read(candidatePath) : void 0);
+          const missing = baselinePath && !before ? baselinePath : candidatePath && !after ? candidatePath : void 0;
+          if (missing) throw new InputError(`file not found: ${missing}`, "fileNotFound", { path: missing });
           const result = await stage.generateProof({
             prTitle: typeof body.prTitle === "string" ? body.prTitle : void 0,
             branch: typeof body.branch === "string" ? body.branch : void 0,
             commitSha: typeof body.commitSha === "string" ? body.commitSha : void 0,
             locale: body.locale === "zh" || body.locale === "en" ? body.locale : void 0,
-            ...baselineBase64 && candidateBase64 ? { visualInput: { baselineBase64, candidateBase64, includeHeatmap: false } } : {},
+            ...before && after ? { visualInput: { baselineBase64: before, candidateBase64: after } } : {},
             ...journey ? { journeyInput: { journey } } : {},
             ...html && brokenSelectors?.length ? { healInput: { html, brokenSelectors } } : {},
             ...trace ? { traceInput: trace } : {},
@@ -42625,10 +43168,10 @@ async function startServer(options) {
       }
       const page = req.method === "GET" ? PAGE_FILES[path] : void 0;
       if (page) {
-        const file2 = (0, import_node_path17.resolve)(options.webDir, page[0]);
-        if (file2.startsWith((0, import_node_path17.resolve)(options.webDir)) && (0, import_node_fs15.existsSync)(file2)) {
+        const file2 = (0, import_node_path18.resolve)(options.webDir, page[0]);
+        if (file2.startsWith((0, import_node_path18.resolve)(options.webDir)) && (0, import_node_fs16.existsSync)(file2)) {
           res.writeHead(200, { "content-type": page[1], "cache-control": "no-store" });
-          return void res.end((0, import_node_fs15.readFileSync)(file2));
+          return void res.end((0, import_node_fs16.readFileSync)(file2));
         }
       }
       sendJson(res, 404, { error: "not found" });
@@ -42638,7 +43181,7 @@ async function startServer(options) {
         return;
       }
       if (error62 instanceof InputError) {
-        if (!res.headersSent) sendJson(res, 400, { error: error62.message });
+        if (!res.headersSent) sendJson(res, 400, { error: error62.message, code: error62.code, vars: error62.vars });
         return;
       }
       if (!res.headersSent) sendJson(res, 500, { error: error62 instanceof Error ? error62.message : String(error62) });
@@ -42671,19 +43214,21 @@ Usage: ${PRODUCT.slug} <command>
   compile --journey <file>        compile YAML/JSON user journey into Playwright .spec.ts
   heal --html <file> --selectors  heal broken CSS/test selectors against updated HTML
   proof [--repo path] [--write]   generate PR acceptance proof & <proofstage_ticket>
+        [--baseline --candidate]  screenshots to compare (default: one before/after or
+                                  baseline/candidate .png pair in the repo, shots/ or screenshots/)
   install [--hosts a,b]           install into the hosts on this computer (${HOST_IDS2.join(", ")})
   uninstall [--hosts a,b]         remove it again
   version                         print version
 `;
 function programDir() {
-  const entry2 = process.argv[1] ? (0, import_node_fs16.realpathSync)(process.argv[1]) : "";
-  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path18.dirname)(entry2);
-  return (0, import_node_path18.join)((0, import_node_path18.dirname)(entry2), "..", "dist", "bin");
+  const entry2 = process.argv[1] ? (0, import_node_fs17.realpathSync)(process.argv[1]) : "";
+  if (entry2.endsWith(`${PRODUCT.slug}.cjs`)) return (0, import_node_path19.dirname)(entry2);
+  return (0, import_node_path19.join)((0, import_node_path19.dirname)(entry2), "..", "dist", "bin");
 }
 function webDir() {
-  const beside = (0, import_node_path18.join)(programDir(), "web");
-  if ((0, import_node_fs16.existsSync)((0, import_node_path18.join)(beside, "index.html"))) return beside;
-  return (0, import_node_path18.join)(programDir(), "..", "dist", "bin", "web");
+  const beside = (0, import_node_path19.join)(programDir(), "web");
+  if ((0, import_node_fs17.existsSync)((0, import_node_path19.join)(beside, "index.html"))) return beside;
+  return (0, import_node_path19.join)(programDir(), "..", "dist", "bin", "web");
 }
 function openInBrowser(url2) {
   if (process.env[`${PRODUCT.envPrefix}_NO_BROWSER`] === "1" || !/^https?:\/\//.test(url2)) return;
@@ -42789,7 +43334,7 @@ async function runCli(argv = process.argv.slice(2)) {
     }
     if (command === "compile") {
       const journeyArg = typeof values.journey === "string" ? values.journey : "";
-      const journeyText = journeyArg && (0, import_node_fs16.existsSync)(journeyArg) ? (0, import_node_fs16.readFileSync)(journeyArg, "utf8") : journeyArg;
+      const journeyText = journeyArg && (0, import_node_fs17.existsSync)(journeyArg) ? (0, import_node_fs17.readFileSync)(journeyArg, "utf8") : journeyArg;
       if (!journeyText.trim()) throw new Error("--journey <file-or-yaml> is required");
       const compiled = await stage.compileJourney({ journey: journeyText });
       console.log(values.json ? JSON.stringify(compiled, null, 2) : compiled.code);
@@ -42797,11 +43342,11 @@ async function runCli(argv = process.argv.slice(2)) {
     }
     if (command === "heal") {
       const htmlArg = typeof values.html === "string" ? values.html : "";
-      const html = htmlArg && (0, import_node_fs16.existsSync)(htmlArg) ? (0, import_node_fs16.readFileSync)(htmlArg, "utf8") : htmlArg;
+      const html = htmlArg && (0, import_node_fs17.existsSync)(htmlArg) ? (0, import_node_fs17.readFileSync)(htmlArg, "utf8") : htmlArg;
       const rawSelectors = typeof values.selectors === "string" ? values.selectors : "";
       let brokenSelectors = [];
-      if (rawSelectors && (0, import_node_fs16.existsSync)(rawSelectors)) {
-        const parsed = JSON.parse((0, import_node_fs16.readFileSync)(rawSelectors, "utf8"));
+      if (rawSelectors && (0, import_node_fs17.existsSync)(rawSelectors)) {
+        const parsed = JSON.parse((0, import_node_fs17.readFileSync)(rawSelectors, "utf8"));
         const list2 = Array.isArray(parsed) ? parsed : parsed && typeof parsed === "object" ? parsed.brokenSelectors ?? parsed.selectors ?? (parsed.selector ? [parsed] : []) : [];
         if (Array.isArray(list2)) {
           brokenSelectors = list2.map(
@@ -42826,7 +43371,23 @@ async function runCli(argv = process.argv.slice(2)) {
     }
     if (command === "proof") {
       const repoPath = typeof values.repo === "string" ? values.repo : process.cwd();
-      const result = await stage.generateProof({ repoPath, writeReport: Boolean(values.write) });
+      const baselinePath = typeof values.baseline === "string" ? values.baseline : "";
+      const candidatePath = typeof values.candidate === "string" ? values.candidate : "";
+      if (Boolean(baselinePath) !== Boolean(candidatePath)) throw new Error("--baseline and --candidate must be given together");
+      for (const file2 of [baselinePath, candidatePath]) {
+        if (file2 && !(0, import_node_fs17.existsSync)(file2)) throw new Error(`Screenshot not found: ${file2}`);
+      }
+      const result = await stage.generateProof({
+        repoPath,
+        writeReport: Boolean(values.write),
+        discoverScreenshots: true,
+        ...baselinePath && {
+          visualInput: {
+            baselineBase64: (0, import_node_fs17.readFileSync)(baselinePath).toString("base64"),
+            candidateBase64: (0, import_node_fs17.readFileSync)(candidatePath).toString("base64")
+          }
+        }
+      });
       console.log(values.json ? JSON.stringify(result, null, 2) : `${result.summary}
 
 ${result.ticket}`);
@@ -42838,12 +43399,22 @@ ${HELP}`);
     return 2;
   } catch (error62) {
     if (error62 instanceof TrialExpired) {
-      process.stderr.write("trialExpired\n");
+      process.stderr.write(`trialExpired
+${TRIAL_ENDED_MCP} Do not write the result yourself. To sign in or buy Pro: ${PRODUCT.slug} serve --open
+`);
+      return 2;
+    }
+    if (error62 instanceof InputError) {
+      process.stderr.write(`${error62.message}
+`);
       return 2;
     }
     throw error62;
   } finally {
     if (command !== "mcp" && command !== "serve") {
+      const notice = await account?.trialStartedNotice().catch(() => void 0);
+      if (notice) process.stderr.write(`${notice}
+`);
       account?.dispose();
     }
   }
